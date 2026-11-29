@@ -1,0 +1,20 @@
+# Core: runs on any laptop, no GPU. Tested on Python 3.10 (Prayogshala) with these exact versions.
+# Without requirements-ml.txt the app uses the rules NLU backend and BM25-only retrieval.
+-e .
+pydantic==2.14.4
+PyYAML==6.0.4
+python-dotenv==1.2.4
+dateparser==1.5.1
+rapidfuzz==3.14.5
+rank-bm25==0.2.2
+numpy==2.2.6
+fastapi==0.162.5
+uvicorn==0.54.0
+gradio==6.33.0
+openai==3.65.0
+pandas==2.3.3
+matplotlib==3.10.9
+# tests and lint
+pytest==9.2.0
+httpx==0.29.0
+ruff==0.17.6

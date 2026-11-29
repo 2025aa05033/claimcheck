@@ -1,0 +1,12 @@
+# Optional ML extras: the hf (Qwen) NLU backend and embedding/hybrid retrieval.
+# On Prayogshala, torch is preinstalled with CUDA, so pip keeps the existing build.
+# On a laptop without a GPU, install the CPU wheel first:
+#   pip install torch --index-url https://download.pytorch.org/whl/cpu
+# On a laptop with an NVIDIA GPU (tested: RTX 3060 12 GB, driver CUDA 13.x), install a CUDA wheel first:
+#   pip install torch --index-url https://download.pytorch.org/whl/cu130
+# Qwen2.5-3B-Instruct in bfloat16 needs about 7 GB of GPU memory.
+-r requirements.txt
+torch>=2.1
+transformers>=4.43
+accelerate>=0.30
+sentence-transformers>=3.0

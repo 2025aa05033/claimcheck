@@ -1,0 +1,56 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "claimcheck"
+version = "0.1.0"
+description = "ClaimCheck: a conversational insurance claim checklist assistant (BITS AIMLCZG521 Assignment 1, Group 23)"
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [{ name = "Group 23, BITS Pilani WILP" }]
+# Ranges here; exact tested versions are pinned in requirements*.txt.
+dependencies = [
+    "pydantic>=2.6,<3",
+    "PyYAML>=6.0",
+    "python-dotenv>=1.0",
+    "dateparser>=1.2",
+    "rapidfuzz>=3.6",
+    "rank-bm25>=0.2.2",
+    "numpy>=1.26",
+    "fastapi>=0.110",
+    "uvicorn>=0.29",
+    "gradio>=4.40",
+    "openai>=1.30",
+    "pandas>=2.0",
+    "matplotlib>=3.8",
+]
+
+[project.optional-dependencies]
+ml = ["torch>=2.1", "transformers>=4.43", "accelerate>=0.30", "sentence-transformers>=3.0"]
+dev = ["pytest>=8.0", "httpx>=0.27", "ruff>=0.5"]
+
+[project.scripts]
+claimcheck = "claimcheck.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 110
+target-version = "py310"
+src = ["src", "tests"]
+extend-exclude = ["notebooks"]  # demo notebook for Prayogshala; the package code is what is linted
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM"]
+
+[tool.ruff.lint.per-file-ignores]
+# The rules NLU lexicon is long regular expressions; wrapping them hurts readability.
+"src/claimcheck/nlu/backends/rules.py" = ["E501"]
+# Report tables are built from long f-strings; splitting them hurts readability.
+"eval/report.py" = ["E501"]
