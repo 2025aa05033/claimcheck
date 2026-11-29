@@ -1,0 +1,358 @@
+# Claim rules for Group 23 Assurance (fictional).
+#
+# Simplified and inspired by common Indian insurance practice; NOT real policy wording.
+# Every rule names the policy-wording clause (data/policy_wording/*.md) it implements, so
+# checklist items and refusals can cite their source.
+#
+# Adding a claim type is a data change: add a block under claim_types (and any new slots or
+# documents to the catalogues). The rules engine (src/claimcheck/domain/rules_engine.py)
+# interprets this file; nothing here is hard-coded in Python.
+#
+# Condition syntax (used by `when` and conditional deadlines):
+#   {slot: value}                       equality
+#   {slot: {gt|gte|lt|lte: number}}     comparison
+#   {slot: {in: [a, b]}}                membership
+# All keys in one `if` must hold (AND). `because` is shown to the user when the rule adds documents.
+
+meta:
+  insurer: Group 23 Assurance (fictional)
+  version: 1
+  policy_number_pattern: '^(HLT|MOT|TRV)-\d{4}-\d{4}$'
+  policy_number_example: MOT-2026-0158
+  currency: INR
+
+lines:
+  health: {label: Health, prefix: HLT}
+  motor: {label: Motor, prefix: MOT}
+  travel: {label: Travel, prefix: TRV}
+
+# What each policy's `cover` value includes. A claim type is allowed only if the policy's
+# cover appears in that claim type's `requires_cover`. When it does not, the refusal cites
+# the cover's clause and offers the alternatives.
+covers:
+  health.individual:
+    label: Individual health cover
+    clause: HLT-2.1
+  health.family_floater:
+    label: Family floater health cover
+    clause: HLT-2.1
+  motor.comprehensive:
+    label: Comprehensive motor cover
+    clause: MOT-2.2
+  motor.third_party_only:
+    label: Third-party-only motor cover
+    clause: MOT-2.1
+  motor.own_damage_standalone:
+    label: Standalone own-damage motor cover
+    clause: MOT-2.3
+  travel.comprehensive:
+    label: Comprehensive travel cover
+    clause: TRV-2.2
+  travel.medical_only:
+    label: Medical-only travel cover
+    clause: TRV-2.4
+
+# Slots the assistant may need. `ask` is the question the bot asks; `hint` is added when the
+# user's answer was invalid. Dates with allow_future: false are rejected if after "today".
+slots:
+  policy_number:
+    type: policy_number
+    ask: "What's your policy number? It looks like MOT-2026-0158."
+    hint: "Policy numbers have the form HLT-2026-0042, MOT-2026-0158 or TRV-2026-0077 (4 digits at the end)."
+  claim_type:
+    type: claim_type
+    ask: "What would you like to claim for?"
+  hospital_name:
+    type: hospital
+    ask: "Which hospital is the treatment at?"
+  admission_date:
+    type: date
+    allow_future: true
+    ask: "What's the planned admission date?"
+    hint: "Please give a date, for example 14 December."
+  discharge_date:
+    type: date
+    allow_future: false
+    ask: "When were you discharged?"
+    hint: "Please give a past date, for example 2 December."
+  procedure_date:
+    type: date
+    allow_future: false
+    ask: "On what date was the day-care procedure done?"
+    hint: "Please give a past date, for example 28 November."
+  claim_amount:
+    type: amount
+    ask: "What's the total bill amount (in rupees)?"
+    hint: "Please give an amount, for example 145000, 1.45 lakh or ₹1,45,000."
+  incident_date:
+    type: date
+    allow_future: false
+    ask: "When did it happen?"
+    hint: "Please give a past date, for example 'yesterday' or 5 December."
+  third_party_involved:
+    type: bool
+    ask: "Was anyone else (another vehicle, person or property) involved?"
+  vehicle_drivable:
+    type: bool
+    ask: "Is the vehicle still drivable?"
+  police_report_filed:
+    type: bool
+    ask: "Have you filed a police FIR yet?"
+  third_party_injury:
+    type: bool
+    ask: "Was anyone injured?"
+  baggage_issue:
+    type: enum
+    values: [lost, delayed]
+    ask: "Was the bag lost, or only delayed?"
+  hospitalised:
+    type: bool
+    ask: "Were you admitted to hospital, or treated as an outpatient?"
+    hint: "Please answer yes (admitted) or no (outpatient)."
+  cancellation_date:
+    type: date
+    allow_future: false
+    ask: "On what date did you cancel the trip?"
+    hint: "Please give a past date, for example 3 December."
+  cancellation_reason:
+    type: enum
+    values: [illness, family_emergency, visa_rejection, other]
+    ask: "Why was the trip cancelled: illness, a family emergency, visa rejection, or something else?"
+
+# Document catalogue. `short` is the name used in running text ("PIR, boarding pass"). `kind: action` items are steps the user must take first (they block
+# the claim), not papers to collect. `clause` here overrides the claim type's default
+# documents clause. `aliases` help match what users say ("the tickets", "PIR").
+documents:
+  # shared
+  claim_form: {short: "claim form", label: "Completed claim form", aliases: [claim form, form]}
+  photo_id: {short: "photo ID", label: "Photo ID of the insured (Aadhaar, PAN or passport)", aliases: [photo id, id proof, aadhaar, pan card, id card]}
+  passport_copy: {short: "passport copy", label: "Passport copy (front & back, with entry and exit stamps)", clause: TRV-6.1, aliases: [passport, passport copy]}
+  # health
+  pre_auth_form: {short: "pre-authorisation form", label: "Pre-authorisation request form (signed by the hospital)", aliases: [pre-auth, preauth, pre-authorisation, pre authorization form]}
+  health_id_card: {short: "health ID card", label: "Health ID card (Group 23 Assurance)", aliases: [health card, e-card, ecard, insurance card, tpa card]}
+  treatment_estimate: {short: "doctor's treatment estimate", label: "Doctor's treatment estimate", aliases: [estimate, doctor's estimate, cost estimate]}
+  discharge_summary: {short: "discharge summary", label: "Discharge summary", aliases: [discharge summary, discharge card, discharge papers]}
+  final_hospital_bill: {short: "final hospital bill", label: "Final itemised hospital bill", aliases: [hospital bill, final bill, bill, invoice]}
+  payment_receipts: {short: "payment receipts", label: "Payment receipts", aliases: [receipts, payment receipt]}
+  investigation_reports: {short: "lab reports", label: "Investigation and lab reports", aliases: [lab reports, test reports, reports, scans, x-ray]}
+  prescriptions: {short: "prescriptions", label: "Doctor's prescriptions", aliases: [prescription, prescriptions]}
+  kyc_documents: {short: "KYC documents", label: "KYC documents (PAN card and address proof)", clause: HLT-5.3, aliases: [kyc, pan and address proof]}
+  cancelled_cheque: {short: "cancelled cheque", label: "Cancelled cheque (for bank transfer)", clause: HLT-5.3, aliases: [cancelled cheque, cheque, bank details]}
+  # motor
+  rc_copy: {short: "RC copy", label: "Registration certificate (RC) copy", aliases: [rc, registration certificate, rc book]}
+  driving_licence: {short: "driving licence", label: "Driving licence of the driver", aliases: [licence, license, driving license, dl]}
+  repair_estimate: {short: "repair estimate", label: "Repair estimate from the garage", aliases: [repair estimate, garage estimate, quotation]}
+  accident_photos: {short: "photos of the damage", label: "Photos of the damage", aliases: [photos, pictures, images]}
+  towing_receipt: {short: "towing receipt", label: "Towing receipt", aliases: [towing bill, tow receipt]}
+  fir_copy: {short: "FIR copy", label: "Police FIR copy", aliases: [fir, police report, fir copy]}
+  file_fir_first: {short: "filing the FIR", label: "File a police FIR (needed before the claim can proceed)", kind: action, clause: MOT-5.3}
+  both_original_keys: {short: "both original keys", label: "Both original keys of the vehicle", aliases: [keys, both keys, original keys]}
+  non_traceable_certificate: {short: "non-traceable certificate", label: "Police non-traceable certificate (final stage)", clause: MOT-5.3, aliases: [non-traceable, untraced report]}
+  third_party_details: {short: "third party's details", label: "Third party's name, contact and vehicle number", aliases: [third party details, other driver's details]}
+  # travel
+  pir_report: {short: "PIR", label: "Property Irregularity Report (PIR) from the airline", aliases: [pir, property irregularity report, airline report]}
+  boarding_pass: {short: "boarding pass", label: "Boarding pass", aliases: [boarding pass, boarding card]}
+  flight_tickets: {short: "e-ticket", label: "Flight e-ticket", aliases: [ticket, tickets, e-ticket, eticket, flight ticket, itinerary]}
+  high_value_item_receipts: {short: "receipts for items over ₹10,000", label: "Receipts for items over ₹10,000", clause: TRV-6.4, aliases: [item receipts, purchase receipts for items]}
+  emergency_purchase_receipts: {short: "emergency purchase receipts", label: "Receipts for emergency purchases while the bag was delayed", aliases: [emergency purchase receipts, toiletries receipts]}
+  medical_reports: {short: "medical reports", label: "Medical reports from the treating doctor", aliases: [medical report, doctor's report]}
+  booking_invoices: {short: "booking invoices", label: "Original booking invoices (flights, hotels)", aliases: [booking invoice, bookings, invoices]}
+  cancellation_proof: {short: "cancellation confirmation", label: "Cancellation confirmation and refund statement", aliases: [cancellation confirmation, refund statement]}
+  medical_certificate: {short: "medical certificate", label: "Medical certificate stating the illness", aliases: [medical certificate, doctor's certificate]}
+  family_emergency_proof: {short: "proof of the family emergency", label: "Proof of the family emergency (hospital or death certificate)", aliases: [death certificate, family emergency proof]}
+  visa_rejection_letter: {short: "visa rejection letter", label: "Visa rejection letter from the embassy", aliases: [visa rejection letter, rejection letter]}
+
+# Check types understood by the rules engine:
+#   policy_active     date_slot must fall within the policy period, and before any cancellation
+#   waiting_period    date_slot must be at least `days` after the policy start (initial waiting period)
+#   network_hospital  slot must name a network hospital; else suggest `alternative`
+#   within_trip       date_slot must fall within the trip dates
+#   before_trip       date_slot must be before the trip starts
+#   slot_in           slot value must be one of `values`
+claim_types:
+  health.cashless:
+    describe: "treatment at a hospital not yet paid for: a planned surgery or admission, or a request for cashless"
+    line: health
+    label: Cashless hospitalisation
+    clause: HLT-4.1
+    requires_cover: [individual, family_floater]
+    ask_for: [hospital_name, admission_date]
+    checks:
+      - {type: policy_active, date_slot: admission_date, clause: HLT-3.3}
+      - {type: waiting_period, date_slot: admission_date, days: 30, clause: HLT-3.1}
+      - {type: network_hospital, slot: hospital_name, clause: HLT-1.2, alternative: health.reimbursement}
+    documents:
+      clause: HLT-5.1
+      always: [pre_auth_form, health_id_card, treatment_estimate, photo_id]
+    deadlines:
+      - {id: pre_auth, label: "Submit pre-authorisation by", from: admission_date, days: -2, clause: HLT-4.1}
+
+  health.reimbursement:
+    describe: "treatment already done and paid for (discharged, has the bill), or at a non-network hospital"
+    line: health
+    label: Reimbursement hospitalisation
+    clause: HLT-4.2
+    requires_cover: [individual, family_floater]
+    ask_for: [hospital_name, discharge_date, claim_amount]
+    checks:
+      - {type: policy_active, date_slot: discharge_date, clause: HLT-3.3}
+      - {type: waiting_period, date_slot: discharge_date, days: 30, clause: HLT-3.1}
+    documents:
+      clause: HLT-5.2
+      always: [claim_form, discharge_summary, final_hospital_bill, payment_receipts, investigation_reports, prescriptions, photo_id]
+      when:
+        - if: {claim_amount: {gt: 100000}}
+          add: [kyc_documents, cancelled_cheque]
+          because: "the claim is over ₹1,00,000"
+    deadlines:
+      - {id: submit, label: "Submit documents by", from: discharge_date, days: 30, clause: HLT-4.2}
+
+  health.day_care:
+    describe: "a procedure needing less than 24 hours in hospital, such as cataract surgery, dialysis or chemotherapy"
+    line: health
+    label: Day-care procedure
+    clause: HLT-4.3
+    requires_cover: [individual, family_floater]
+    ask_for: [procedure_date, claim_amount]
+    checks:
+      - {type: policy_active, date_slot: procedure_date, clause: HLT-3.3}
+      - {type: waiting_period, date_slot: procedure_date, days: 30, clause: HLT-3.1}
+    documents:
+      clause: HLT-5.2
+      always: [claim_form, discharge_summary, final_hospital_bill, prescriptions, photo_id]
+      when:
+        - if: {claim_amount: {gt: 100000}}
+          add: [kyc_documents, cancelled_cheque]
+          because: "the claim is over ₹1,00,000"
+    deadlines:
+      - {id: submit, label: "Submit documents by", from: procedure_date, days: 30, clause: HLT-4.3}
+
+  motor.own_damage:
+    describe: "damage to the policyholder's own vehicle: it was hit, crashed, dented, flooded or caught fire"
+    line: motor
+    label: Own damage (accident)
+    clause: MOT-5.1
+    requires_cover: [comprehensive, own_damage_standalone]
+    ask_for: [incident_date, third_party_involved, vehicle_drivable]
+    checks:
+      - {type: policy_active, date_slot: incident_date, clause: MOT-1.2}
+    intimation: {hours: 48, from: incident_date, clause: MOT-4.1}
+    documents:
+      clause: MOT-5.1
+      always: [claim_form, rc_copy, driving_licence, repair_estimate, accident_photos]
+      when:
+        - if: {third_party_involved: true}
+          add: [fir_copy]
+          because: "another vehicle, person or property was involved"
+        - if: {vehicle_drivable: false}
+          add: [towing_receipt]
+          because: "the vehicle isn't drivable"
+    deadlines:
+      - {id: submit, label: "Submit documents by", from: incident_date, days: 30, clause: MOT-5.4}
+
+  motor.theft:
+    describe: "the policyholder's vehicle was stolen"
+    line: motor
+    label: Theft
+    clause: MOT-5.3
+    requires_cover: [comprehensive, own_damage_standalone]
+    ask_for: [incident_date, police_report_filed]
+    checks:
+      - {type: policy_active, date_slot: incident_date, clause: MOT-1.2}
+    intimation: {hours: 48, from: incident_date, clause: MOT-4.1}
+    documents:
+      clause: MOT-5.3
+      always: [claim_form, rc_copy, driving_licence, fir_copy, both_original_keys]
+      when:
+        - if: {police_report_filed: false}
+          add: [file_fir_first]
+          because: "no police FIR has been filed yet"
+      final_stage: [non_traceable_certificate]
+    deadlines:
+      - {id: fir, label: "File the police FIR by", from: incident_date, days: 2, clause: MOT-5.3, if: {police_report_filed: false}}
+      - {id: submit, label: "Submit documents by", from: incident_date, days: 30, clause: MOT-5.4}
+
+  motor.third_party:
+    describe: "the policyholder's vehicle injured someone or damaged someone else's property"
+    line: motor
+    label: Third-party liability
+    clause: MOT-5.2
+    requires_cover: [comprehensive, third_party_only]
+    ask_for: [incident_date, third_party_injury]
+    checks:
+      - {type: policy_active, date_slot: incident_date, clause: MOT-1.2}
+    intimation: {hours: 48, from: incident_date, clause: MOT-4.1}
+    documents:
+      clause: MOT-5.2
+      always: [claim_form, rc_copy, driving_licence, third_party_details]
+      when:
+        - if: {third_party_injury: true}
+          add: [fir_copy]
+          because: "someone was injured"
+    deadlines:
+      - {id: submit, label: "Submit documents by", from: incident_date, days: 30, clause: MOT-5.4}
+
+  travel.baggage:
+    describe: "checked-in baggage lost or delayed by the airline"
+    line: travel
+    label: Baggage loss or delay
+    clause: TRV-2.2
+    requires_cover: [comprehensive]
+    ask_for: [incident_date, baggage_issue]
+    checks:
+      - {type: within_trip, date_slot: incident_date, clause: TRV-1.1}
+    documents:
+      clause: TRV-6.2
+      always: [pir_report, boarding_pass, flight_tickets, passport_copy]
+      when:
+        - if: {baggage_issue: delayed}
+          add: [emergency_purchase_receipts]
+          because: "the bag was delayed rather than lost"
+      optional: [high_value_item_receipts]
+    deadlines:
+      - {id: submit, label: "Submit documents by", from: incident_date, days: 30, clause: TRV-4.1}
+
+  travel.medical:
+    describe: "illness or injury needing treatment during the trip"
+    line: travel
+    label: Medical emergency abroad
+    clause: TRV-2.1
+    requires_cover: [comprehensive, medical_only]
+    ask_for: [incident_date, hospitalised]
+    checks:
+      - {type: within_trip, date_slot: incident_date, clause: TRV-1.1}
+    documents:
+      clause: TRV-6.3
+      always: [claim_form, passport_copy, medical_reports, final_hospital_bill, prescriptions]
+      when:
+        - if: {hospitalised: true}
+          add: [discharge_summary]
+          because: "you were admitted to hospital"
+    deadlines:
+      - {id: submit, label: "Submit documents by", from: incident_date, days: 30, clause: TRV-4.1}
+
+  travel.trip_cancellation:
+    describe: "the trip was cancelled before departure"
+    line: travel
+    label: Trip cancellation
+    clause: TRV-2.3
+    requires_cover: [comprehensive]
+    ask_for: [cancellation_date, cancellation_reason]
+    checks:
+      - {type: before_trip, date_slot: cancellation_date, clause: TRV-2.3}
+      - {type: slot_in, slot: cancellation_reason, values: [illness, family_emergency, visa_rejection], clause: TRV-2.3}
+    documents:
+      clause: TRV-6.5
+      always: [claim_form, booking_invoices, cancellation_proof, passport_copy]
+      when:
+        - if: {cancellation_reason: illness}
+          add: [medical_certificate]
+          because: "the trip was cancelled because of illness"
+        - if: {cancellation_reason: family_emergency}
+          add: [family_emergency_proof]
+          because: "the trip was cancelled because of a family emergency"
+        - if: {cancellation_reason: visa_rejection}
+          add: [visa_rejection_letter]
+          because: "the visa was rejected"
+    deadlines:
+      - {id: submit, label: "Submit documents by", from: cancellation_date, days: 30, clause: TRV-4.1}

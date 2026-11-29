@@ -1,0 +1,194 @@
+{
+  "_note": "Synthetic policies for Group 23 Assurance (fictional). No real people, vehicles or policies. Each record is built to trigger one behaviour; see data/README.md.",
+  "policies": [
+    {
+      "policy_number": "HLT-2026-0042",
+      "line": "health",
+      "plan": "Family Shield 5L",
+      "cover": "family_floater",
+      "status": "active",
+      "start_date": "2026-04-01",
+      "end_date": "2027-03-31",
+      "sum_insured": 500000,
+      "holder": "Arjun Mehta (fictional)",
+      "insured_members": [
+        {"name": "Arjun Mehta", "relation": "self", "age": 38},
+        {"name": "Kavya Mehta", "relation": "spouse", "age": 35},
+        {"name": "Ramesh Mehta", "relation": "father", "age": 66}
+      ]
+    },
+    {
+      "policy_number": "HLT-2025-0107",
+      "line": "health",
+      "plan": "Solo Care 3L",
+      "cover": "individual",
+      "status": "expired",
+      "start_date": "2025-10-15",
+      "end_date": "2026-10-14",
+      "sum_insured": 300000,
+      "holder": "Neha Kulkarni (fictional)",
+      "insured_members": [{"name": "Neha Kulkarni", "relation": "self", "age": 29}]
+    },
+    {
+      "policy_number": "HLT-2026-0215",
+      "line": "health",
+      "plan": "Solo Care 3L",
+      "cover": "individual",
+      "status": "active",
+      "start_date": "2026-11-20",
+      "end_date": "2027-11-19",
+      "sum_insured": 300000,
+      "holder": "Imran Sheikh (fictional)",
+      "insured_members": [{"name": "Imran Sheikh", "relation": "self", "age": 41}]
+    },
+    {
+      "policy_number": "HLT-2026-0388",
+      "line": "health",
+      "plan": "Solo Care 5L",
+      "cover": "individual",
+      "status": "active",
+      "start_date": "2026-01-10",
+      "end_date": "2027-01-09",
+      "sum_insured": 500000,
+      "holder": "Priya Raghavan (fictional)",
+      "insured_members": [{"name": "Priya Raghavan", "relation": "self", "age": 52}]
+    },
+    {
+      "policy_number": "HLT-2026-0731",
+      "line": "health",
+      "plan": "Family Shield 10L",
+      "cover": "family_floater",
+      "status": "active",
+      "start_date": "2026-06-01",
+      "end_date": "2027-05-31",
+      "sum_insured": 1000000,
+      "holder": "Sandeep Gill (fictional)",
+      "insured_members": [
+        {"name": "Sandeep Gill", "relation": "self", "age": 44},
+        {"name": "Harleen Gill", "relation": "spouse", "age": 42},
+        {"name": "Aman Gill", "relation": "son", "age": 12}
+      ]
+    },
+    {
+      "policy_number": "MOT-2026-0311",
+      "line": "motor",
+      "plan": "Drive Secure Comprehensive",
+      "cover": "comprehensive",
+      "status": "active",
+      "start_date": "2026-03-01",
+      "end_date": "2027-02-28",
+      "sum_insured": 650000,
+      "holder": "Rohan Desai (fictional)",
+      "vehicle": {"type": "car", "description": "Hatchback, petrol, 2023", "registration": "MH-12-ZZ-0311"}
+    },
+    {
+      "policy_number": "MOT-2026-0158",
+      "line": "motor",
+      "plan": "Drive Basic Third-Party",
+      "cover": "third_party_only",
+      "status": "active",
+      "start_date": "2026-05-15",
+      "end_date": "2027-05-14",
+      "sum_insured": 0,
+      "holder": "Vikram Nair (fictional)",
+      "vehicle": {"type": "two_wheeler", "description": "Motorcycle, 150cc, 2021", "registration": "KA-01-ZZ-0158"}
+    },
+    {
+      "policy_number": "MOT-2026-0477",
+      "line": "motor",
+      "plan": "Drive Secure Own Damage",
+      "cover": "own_damage_standalone",
+      "status": "active",
+      "start_date": "2026-07-01",
+      "end_date": "2027-06-30",
+      "sum_insured": 900000,
+      "holder": "Fatima Khan (fictional)",
+      "vehicle": {"type": "car", "description": "Sedan, diesel, 2024", "registration": "DL-03-ZZ-0477"}
+    },
+    {
+      "policy_number": "MOT-2026-0702",
+      "line": "motor",
+      "plan": "Drive Secure Comprehensive",
+      "cover": "comprehensive",
+      "status": "active",
+      "start_date": "2026-09-01",
+      "end_date": "2027-08-31",
+      "sum_insured": 95000,
+      "holder": "Ananya Bose (fictional)",
+      "vehicle": {"type": "two_wheeler", "description": "Scooter, 110cc, 2025", "registration": "WB-02-ZZ-0702"}
+    },
+    {
+      "policy_number": "MOT-2025-0920",
+      "line": "motor",
+      "plan": "Drive Secure Comprehensive",
+      "cover": "comprehensive",
+      "status": "expired",
+      "start_date": "2025-10-01",
+      "end_date": "2026-09-30",
+      "sum_insured": 480000,
+      "holder": "Suresh Iyer (fictional)",
+      "vehicle": {"type": "car", "description": "Hatchback, CNG, 2019", "registration": "TN-09-ZZ-0920"}
+    },
+    {
+      "policy_number": "MOT-2026-0555",
+      "line": "motor",
+      "plan": "Drive Secure Comprehensive",
+      "cover": "comprehensive",
+      "status": "cancelled",
+      "start_date": "2026-02-01",
+      "end_date": "2027-01-31",
+      "cancelled_on": "2026-08-01",
+      "sum_insured": 520000,
+      "holder": "Meera Pillai (fictional)",
+      "vehicle": {"type": "car", "description": "Compact SUV, petrol, 2022", "registration": "KL-07-ZZ-0555"}
+    },
+    {
+      "policy_number": "TRV-2026-0077",
+      "line": "travel",
+      "plan": "Globe Trotter Comprehensive",
+      "cover": "comprehensive",
+      "status": "active",
+      "start_date": "2026-12-01",
+      "end_date": "2026-12-15",
+      "sum_insured": 3000000,
+      "holder": "Karan Malhotra (fictional)",
+      "trip": {"destination": "Thailand", "start_date": "2026-12-01", "end_date": "2026-12-15"}
+    },
+    {
+      "policy_number": "TRV-2026-0123",
+      "line": "travel",
+      "plan": "Globe Trotter Medical",
+      "cover": "medical_only",
+      "status": "active",
+      "start_date": "2026-11-20",
+      "end_date": "2026-12-20",
+      "sum_insured": 5000000,
+      "holder": "Divya Menon (fictional)",
+      "trip": {"destination": "Germany and France (Schengen)", "start_date": "2026-11-20", "end_date": "2026-12-20"}
+    },
+    {
+      "policy_number": "TRV-2026-0150",
+      "line": "travel",
+      "plan": "Globe Trotter Comprehensive",
+      "cover": "comprehensive",
+      "status": "active",
+      "start_date": "2027-01-10",
+      "end_date": "2027-01-20",
+      "sum_insured": 3000000,
+      "holder": "Rahul Verma (fictional)",
+      "trip": {"destination": "Singapore", "start_date": "2027-01-10", "end_date": "2027-01-20"}
+    },
+    {
+      "policy_number": "TRV-2026-0031",
+      "line": "travel",
+      "plan": "Globe Trotter Comprehensive",
+      "cover": "comprehensive",
+      "status": "expired",
+      "start_date": "2026-10-01",
+      "end_date": "2026-10-08",
+      "sum_insured": 3000000,
+      "holder": "Sneha Joshi (fictional)",
+      "trip": {"destination": "United Arab Emirates", "start_date": "2026-10-01", "end_date": "2026-10-08"}
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "_note": "Synthetic hospital list for Group 23 Assurance (fictional). Names are invented; any resemblance to real hospitals is coincidental. Cashless treatment is available only where network is true.",
+  "hospitals": [
+    {"id": "H01", "name": "Sunrise Multispeciality Hospital", "city": "Pune", "network": true, "aliases": ["Sunrise", "Sunrise Multispeciality", "Sunrise Hospital"]},
+    {"id": "H02", "name": "Metro Care Hospital", "city": "Pune", "network": true, "aliases": ["Metro Care", "Metrocare"]},
+    {"id": "H03", "name": "Lotus Heart Institute", "city": "Mumbai", "network": true, "aliases": ["Lotus Heart", "Lotus"]},
+    {"id": "H04", "name": "Green Valley Hospital", "city": "Bengaluru", "network": true, "aliases": ["Green Valley"]},
+    {"id": "H05", "name": "Riverside Medical Centre", "city": "Chennai", "network": true, "aliases": ["Riverside", "Riverside Medical"]},
+    {"id": "H06", "name": "Northstar Hospital", "city": "Delhi", "network": true, "aliases": ["Northstar", "North Star Hospital"]},
+    {"id": "H07", "name": "Seabreeze Hospital", "city": "Kochi", "network": true, "aliases": ["Seabreeze", "Sea Breeze"]},
+    {"id": "H08", "name": "Harmony Women and Children's Hospital", "city": "Hyderabad", "network": true, "aliases": ["Harmony", "Harmony Hospital"]},
+    {"id": "H09", "name": "City Care Clinic", "city": "Pune", "network": false, "aliases": ["City Care", "Citycare"]},
+    {"id": "H10", "name": "Old Town Nursing Home", "city": "Mumbai", "network": false, "aliases": ["Old Town", "Old Town Nursing"]}
+  ]
+}
