@@ -1,0 +1,30 @@
+# Retrieval evaluation: 26 user questions, each labelled with the clause(s) that answer it.
+# Written fresh for this evaluation (not the questions used while building the retriever, and
+# no retrieval setting was tuned on them). `line` is the policy line the user is on; the
+# retriever is scored both with that filter and over all 38 clauses.
+- {q: "how soon after a theft do I have to go to the police?", line: motor, relevant: [MOT-5.3]}
+- {q: "can I get my hospital bill paid directly by the insurer?", line: health, relevant: [HLT-1.2, HLT-4.1]}
+- {q: "is a root canal covered?", line: health, relevant: [HLT-3.2]}
+- {q: "what if the claim amount is more than one lakh?", line: health, relevant: [HLT-5.3]}
+- {q: "my bag came 15 hours late, can I claim for a toothbrush and clothes?", line: travel, relevant: [TRV-2.2]}
+- {q: "will you reimburse a trip I called off because work got busy?", line: travel, relevant: [TRV-2.3]}
+- {q: "what papers does the airline give you when they lose a bag?", line: travel, relevant: [TRV-6.2]}
+- {q: "does the medical plan cover lost baggage?", line: travel, relevant: [TRV-2.4]}
+- {q: "I lost a camera worth 40000 in my luggage, what proof is needed?", line: travel, relevant: [TRV-6.4]}
+- {q: "the driver had no licence, will the claim be paid?", line: motor, relevant: [MOT-3.1]}
+- {q: "what is the maximum amount paid if my car is a total loss?", line: motor, relevant: [MOT-1.1]}
+- {q: "I only have the basic third party policy, does it cover my own bumper?", line: motor, relevant: [MOT-2.1]}
+- {q: "what do I need to submit after my car was in an accident?", line: motor, relevant: [MOT-5.1]}
+- {q: "how many days after discharge can I send the reimbursement papers?", line: health, relevant: [HLT-4.2]}
+- {q: "are medicines bought before admission covered?", line: health, relevant: [HLT-2.3]}
+- {q: "I got diabetes complications two weeks after buying the policy", line: health, relevant: [HLT-3.1]}
+- {q: "is chemotherapy treated as hospitalisation?", line: health, relevant: [HLT-1.1, HLT-2.2]}
+- {q: "should I phone someone before going to a hospital abroad?", line: travel, relevant: [TRV-5.1]}
+- {q: "does the policy cover a sprain from bungee jumping?", line: travel, relevant: [TRV-3.1]}
+- {q: "what documents for cancelling my holiday because of illness?", line: travel, relevant: [TRV-6.5]}
+- {q: "I hit a pedestrian, what do I need for the claim?", line: motor, relevant: [MOT-5.2]}
+- {q: "do I need a separate policy for third party if I have own damage cover?", line: motor, relevant: [MOT-2.3]}
+- {q: "deadline to submit documents for a car theft?", line: motor, relevant: [MOT-5.4, MOT-5.3]}
+- {q: "what counts as the trip period?", line: travel, relevant: [TRV-1.1]}
+- {q: "can a family floater be used by my son too?", line: health, relevant: [HLT-2.1]}
+- {q: "is accident damage covered when the policy has lapsed?", line: motor, relevant: [MOT-1.2]}
