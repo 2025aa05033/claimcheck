@@ -1,7 +1,7 @@
 # Retrieval evaluation: 26 user questions, each labelled with the clause(s) that answer it.
 # Written fresh for this evaluation (not the questions used while building the retriever, and
 # no retrieval setting was tuned on them). `line` is the policy line the user is on; the
-# retriever is scored both with that filter and over all 38 clauses.
+# retriever is scored both with that filter and over all 40 clauses.
 - {q: "how soon after a theft do I have to go to the police?", line: motor, relevant: [MOT-5.3]}
 - {q: "can I get my hospital bill paid directly by the insurer?", line: health, relevant: [HLT-1.2, HLT-4.1]}
 - {q: "is a root canal covered?", line: health, relevant: [HLT-3.2]}

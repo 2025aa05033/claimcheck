@@ -118,6 +118,10 @@ slots:
     type: enum
     values: [illness, family_emergency, visa_rejection, other]
     ask: "Why was the trip cancelled: illness, a family emergency, visa rejection, or something else?"
+  reported_to_police:
+    type: bool
+    ask: "Have you reported the loss to the local police yet?"
+    hint: "Please answer yes or no."
 
 # Document catalogue. `short` is the name used in running text ("PIR, boarding pass"). `kind: action` items are steps the user must take first (they block
 # the claim), not papers to collect. `clause` here overrides the claim type's default
@@ -161,6 +165,10 @@ documents:
   medical_certificate: {short: "medical certificate", label: "Medical certificate stating the illness", aliases: [medical certificate, doctor's certificate]}
   family_emergency_proof: {short: "proof of the family emergency", label: "Proof of the family emergency (hospital or death certificate)", aliases: [death certificate, family emergency proof]}
   visa_rejection_letter: {short: "visa rejection letter", label: "Visa rejection letter from the embassy", aliases: [visa rejection letter, rejection letter]}
+  report_passport_loss_first: {short: "reporting the loss to the police", label: "Report the passport loss to the local police (needed before the claim can proceed)", kind: action, clause: TRV-6.6}
+  local_police_report: {short: "local police report", label: "Local police report of the passport loss", aliases: [local police report, police certificate, loss report]}
+  embassy_receipts: {short: "embassy fee receipts", label: "Receipts for the emergency certificate or replacement passport fees", aliases: [embassy receipts, passport fee receipt, emergency certificate receipt]}
+  replacement_passport_copy: {short: "replacement passport copy", label: "Copy of the emergency certificate or replacement passport", aliases: [emergency certificate, replacement passport, new passport]}
 
 # Check types understood by the rules engine:
 #   policy_active     date_slot must fall within the policy period, and before any cancellation
@@ -356,3 +364,26 @@ claim_types:
           because: "the visa was rejected"
     deadlines:
       - {id: submit, label: "Submit documents by", from: cancellation_date, days: 30, clause: TRV-4.1}
+
+  travel.passport_loss:
+    describe: "passport lost or stolen during the trip"
+    line: travel
+    label: Loss of passport
+    clause: TRV-2.5
+    requires_cover: [comprehensive]
+    ask_for: [incident_date, reported_to_police]
+    checks:
+      - {type: within_trip, date_slot: incident_date, clause: TRV-1.1}
+    documents:
+      clause: TRV-6.6
+      always: [claim_form, replacement_passport_copy, embassy_receipts, flight_tickets, photo_id]
+      when:
+        - if: {reported_to_police: true}
+          add: [local_police_report]
+          because: "you reported the loss to the police"
+        - if: {reported_to_police: false}
+          add: [report_passport_loss_first]
+          because: "the loss hasn't been reported to the police yet"
+    deadlines:
+      - {id: police, label: "Report the loss to the local police by", from: incident_date, days: 1, clause: TRV-6.6, if: {reported_to_police: false}}
+      - {id: submit, label: "Submit documents by", from: incident_date, days: 30, clause: TRV-4.1}

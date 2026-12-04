@@ -7,10 +7,10 @@ policy wording and must not be relied on for any real claim.
 
 | File | What it holds | Read by |
 |---|---|---|
-| `rules.yaml` | Covers, slots, document catalogue and one block per claim type (9 types): required cover, `ask_for` slots, eligibility checks, conditional documents, deadlines and the clause behind each rule | rules engine, NLU enums, response templates |
+| `rules.yaml` | Covers, slots, document catalogue and one block per claim type (10 types): required cover, `ask_for` slots, eligibility checks, conditional documents, deadlines and the clause behind each rule | rules engine, NLU enums, response templates |
 | `policies.json` | 15 policy records, each built to trigger one behaviour | policy service |
 | `network_hospitals.json` | 10 hospitals (8 network, 2 non-network) with aliases | rules engine, NLU |
-| `policy_wording/{health,motor,travel}.md` | 38 numbered clauses (`### HLT-4.1 Title`) | retriever, citations |
+| `policy_wording/{health,motor,travel}.md` | 40 numbered clauses (`### HLT-4.1 Title`) | retriever, citations |
 
 `tests/unit/test_data_integrity.py` checks that these files agree with each other (every
 document, slot, cover and clause that a rule names exists).
@@ -30,7 +30,7 @@ document, slot, cover and clause that a rule names exists).
 | MOT-2026-0702 | Motor, comprehensive scooter | Active | Variant scenarios |
 | MOT-2025-0920 | Motor, comprehensive | Expired 30 Sep 2026 | Claim after expiry is refused (MOT-1.2) |
 | MOT-2026-0555 | Motor, comprehensive | Cancelled 1 Aug 2026 | Cancelled policy |
-| TRV-2026-0077 | Travel, comprehensive | Thailand, 1-15 Dec 2026 | UC4 baggage, incident must be within the trip |
+| TRV-2026-0077 | Travel, comprehensive | Thailand, 1-15 Dec 2026 | UC4 baggage, incident must be within the trip; passport loss |
 | TRV-2026-0123 | Travel, medical only | Schengen, 20 Nov - 20 Dec 2026 | Baggage not covered (TRV-2.4); medical claim |
 | TRV-2026-0150 | Travel, comprehensive | Singapore, Jan 2027 | Trip cancellation before departure |
 | TRV-2026-0031 | Travel, comprehensive | UAE, Oct 2026 (over) | Incident outside trip dates (TRV-1.1) |
@@ -55,3 +55,4 @@ happens after the bag was lost on 10 Dec (today 16 Dec 2026).
 | travel.baggage | incident date, lost or delayed | emergency purchase receipts if delayed; item receipts optional | 30 days |
 | travel.medical | incident date, admitted? | discharge summary if admitted | 30 days |
 | travel.trip_cancellation | cancellation date, reason | certificate / proof / visa letter by reason; "other" not covered | 30 days |
+| travel.passport_loss | incident date, reported to police? | local police report if reported; "report to the police first" action if not | police report within 24 h; 30 days |

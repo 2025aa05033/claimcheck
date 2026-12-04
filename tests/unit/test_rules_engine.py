@@ -253,6 +253,45 @@ def test_cancellation_after_departure_is_refused(engine, policies, today):
     assert result.reasons[0].code == "not_before_trip"
 
 
+# --- Passport loss: the tenth claim type, added through rules.yaml alone -----------------------
+
+
+def test_passport_loss_needs_comprehensive_travel_cover(engine, policies, today):
+    assert "travel.passport_loss" in engine.covered_claim_types(policies.lookup("TRV-2026-0077"))
+    result = engine.check_eligibility(policies.lookup("TRV-2026-0123"), "travel.passport_loss", {}, today)
+    assert result.reasons[0].code == "not_covered"
+    assert result.reasons[0].clause == "TRV-2.4"  # the medical-only plan
+
+
+def test_passport_loss_reported_to_the_police(engine, policies, today):
+    policy = policies.lookup("TRV-2026-0077")
+    slots = {"incident_date": "2026-12-05", "reported_to_police": True}
+    assert engine.check_eligibility(policy, "travel.passport_loss", slots, today).ok
+    checklist = engine.build_checklist(policy, "travel.passport_loss", slots, today)
+    assert ids(checklist) == [
+        "claim_form", "replacement_passport_copy", "embassy_receipts", "flight_tickets", "photo_id",
+        "local_police_report",
+    ]  # fmt: skip
+    assert checklist.item("embassy_receipts").clause == "TRV-6.6"
+    assert [(d.label, d.due) for d in checklist.deadlines] == [("Submit documents by", date(2027, 1, 4))]
+
+
+def test_unreported_passport_loss_asks_for_the_police_report_first(engine, policies, today):
+    policy = policies.lookup("TRV-2026-0077")
+    slots = {"incident_date": "2026-12-05", "reported_to_police": False}
+    checklist = engine.build_checklist(policy, "travel.passport_loss", slots, today)
+    assert ids(checklist)[0] == "report_passport_loss_first"
+    assert "local_police_report" not in ids(checklist)
+    police = next(d for d in checklist.deadlines if d.label.startswith("Report the loss"))
+    assert (police.due, police.clause) == (date(2026, 12, 6), "TRV-6.6")
+
+
+def test_passport_lost_after_the_trip_is_refused(engine, policies, today):
+    slots = {"incident_date": "2026-10-12", "reported_to_police": True}
+    result = engine.check_eligibility(policies.lookup("TRV-2026-0031"), "travel.passport_loss", slots, today)
+    assert result.reasons[0].code == "outside_trip" and result.reasons[0].clause == "TRV-1.1"
+
+
 def test_passed_deadline_is_flagged(engine, policies, today):
     slots = {"hospital_name": "City Care", "discharge_date": "2026-10-20", "claim_amount": 5000}
     checklist = engine.build_checklist(policies.lookup("HLT-2026-0042"), "health.reimbursement", slots, today)

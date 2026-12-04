@@ -13,8 +13,8 @@ cites these ids.
 
 ### TRV-1.1 Trip and period of cover
 The trip is the journey shown in the schedule, from the departure date to the return date.
-Baggage and medical cover apply only to events that happen during the trip dates. Trip
-cancellation cover applies only before the departure date.
+Baggage, medical and passport cover apply only to events that happen during the trip dates.
+Trip cancellation cover applies only before the departure date.
 
 ## Section 2: What is covered
 
@@ -36,7 +36,13 @@ reason for cancellation, such as a change of plans or work commitments, is not c
 
 ### TRV-2.4 Medical-only plan
 The Globe Trotter Medical plan covers only medical emergencies abroad under clause TRV-2.1.
-It does not cover baggage loss or delay, trip cancellation or any other benefit.
+It does not cover baggage loss or delay, trip cancellation, loss of passport or any other
+benefit.
+
+### TRV-2.5 Loss of passport
+The insurer pays the reasonable cost of obtaining an emergency certificate or a replacement
+passport, including embassy fees and local travel to the embassy, when the insured person's
+passport is lost or stolen during the trip.
 
 ## Section 3: Exclusions
 
@@ -60,8 +66,8 @@ helpline where possible, so that the insurer can arrange direct payment to the h
 
 ### TRV-6.1 Proof of identity and travel
 Claims must include proof of identity and travel dates of the insured person, such as
-passport pages showing entry and exit stamps. This confirms that the claimant is the person
-insured and that the incident happened during the insured trip.
+passport pages showing entry and exit stamps. The insurer needs them to confirm that the
+claimant is the person insured and that the incident happened during the insured trip.
 
 ### TRV-6.2 Baggage claims
 A baggage claim needs the Property Irregularity Report (PIR) issued by the airline at the
@@ -82,3 +88,8 @@ A trip cancellation claim needs the completed claim form, the original booking i
 cancellation confirmation with the refund statement, and a passport copy. Add a medical
 certificate for illness, proof of the family emergency, or the embassy's visa rejection
 letter, depending on the reason.
+
+### TRV-6.6 Passport loss claims
+The loss must be reported to the local police within 24 hours of discovering it. Send the
+completed claim form, the local police report, a copy of the emergency certificate or the
+replacement passport, the receipts for the embassy fees, the flight e-ticket and a photo ID.

@@ -69,12 +69,12 @@ def test_every_referenced_clause_exists_in_the_wording(rules, clauses):
     assert not missing, f"clauses cited in rules.yaml but absent from policy wording: {missing}"
 
 
-def test_three_claim_types_per_line(rules):
+def test_claim_types_per_line(rules):
     by_line = {}
     for ct_id, ct in rules["claim_types"].items():
         assert ct_id.split(".")[0] == ct["line"]
         by_line.setdefault(ct["line"], []).append(ct_id)
-    assert {k: len(v) for k, v in by_line.items()} == {"health": 3, "motor": 3, "travel": 3}
+    assert {k: len(v) for k, v in by_line.items()} == {"health": 3, "motor": 3, "travel": 4}
 
 
 def test_claim_types_only_reference_known_slots_documents_and_covers(rules):

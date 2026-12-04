@@ -46,7 +46,7 @@ def fake_hybrid(clauses):
 
 
 def test_clauses_are_parsed_with_line_section_and_title(clauses):
-    assert len(clauses) == 38
+    assert len(clauses) == 40
     by_id = {c.id: c for c in clauses}
     c = by_id["MOT-2.1"]
     assert (c.line, c.title) == ("motor", "Third-party-only cover")
