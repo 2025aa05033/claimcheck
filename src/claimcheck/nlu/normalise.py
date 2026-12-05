@@ -29,6 +29,8 @@ with warnings.catch_warnings():
 # into a date; we'd rather ask (UC1: "next week" must not fill the admission date).
 _VAGUE = re.compile(r"\b(next|last|this|coming)\s+(week|month|year|weekend)\b|\bsoon\b|\brecently\b", re.I)
 _ORDINAL = re.compile(r"\b(\d{1,2})(st|nd|rd|th)\b", re.I)
+# How far from today a year-less date may fall before we take it to mean another year.
+_RECENT_DAYS = 31
 _PAST_SLOTS = {"incident_date", "discharge_date", "procedure_date", "cancellation_date"}
 
 
@@ -48,14 +50,37 @@ def parse_date(text: Any, today: date, prefer: str = "past") -> date | None:
     s = _ORDINAL.sub(r"\1", s)
     s = re.sub(r"\b(on|the|of)\b", " ", s, flags=re.I)
     if prefer == "future":
-        return _dateparse(s, today, "future")
+        # A planned date without a year is the next occurrence ("14 Dec" said on 6 Dec), unless
+        # that day was only recently: then the user means the one just gone ("4 Dec" said on
+        # 6 Dec is an admission that already happened, not one a year away).
+        return _recent_yearless(s, today) or _dateparse(s, today, "future")
     # For past events, a date without a year means this year ("25 Dec" said on 6 Dec is a
     # future date and gets flagged), unless that is over a month ahead, in which case the user
     # means last year ("30 Nov" said on 5 Jan).
     this_year = _dateparse(s, today, "current_period")
-    if this_year is not None and (this_year - today).days > 31:
+    if this_year is not None and (this_year - today).days > _RECENT_DAYS:
         return _dateparse(s, today, "past")
     return this_year
+
+
+def _recent_yearless(text: str, today: date) -> date | None:
+    """The day a year-less date names if it fell within the last _RECENT_DAYS, else None.
+
+    Parsing again from a base a year earlier tells a day and month without a year (the result
+    moves by exactly one year) from a full date or a weekday (it doesn't).
+    """
+    this_year = _dateparse(text, today, "current_period")
+    year_before = _dateparse(text, _a_year_earlier(today), "current_period")
+    if this_year is None or year_before is None or _a_year_earlier(this_year) != year_before:
+        return None
+    return next((d for d in (this_year, year_before) if 0 <= (today - d).days <= _RECENT_DAYS), None)
+
+
+def _a_year_earlier(d: date) -> date:
+    try:
+        return d.replace(year=d.year - 1)
+    except ValueError:  # 29 Feb
+        return d.replace(year=d.year - 1, day=28)
 
 
 def _dateparse(text: str, today: date, prefer: str) -> date | None:

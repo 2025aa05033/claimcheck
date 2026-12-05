@@ -51,6 +51,24 @@ def test_past_dates_without_a_year(text, today, expected):
     assert parse_date(text, today, prefer="past") == expected
 
 
+@pytest.mark.parametrize(
+    "text,today,expected",
+    [
+        ("14 Dec", date(2026, 12, 6), date(2026, 12, 14)),  # UC1: still ahead this year
+        ("4 Dec", date(2026, 12, 6), date(2026, 12, 4)),  # VT5a: two days ago, not 4 Dec 2027
+        ("6 Dec", date(2026, 12, 6), date(2026, 12, 6)),  # today
+        ("10 Nov", date(2026, 12, 6), date(2026, 11, 10)),  # within a month: this year
+        ("1 Nov", date(2026, 12, 6), date(2027, 11, 1)),  # over a month ago: next year
+        ("2 Jan", date(2026, 12, 6), date(2027, 1, 2)),  # across the new year
+        ("30 Dec", date(2027, 1, 5), date(2026, 12, 30)),  # recent, just before the new year
+        ("tomorrow", date(2026, 12, 31), date(2027, 1, 1)),
+        ("monday", date(2026, 12, 31), date(2027, 1, 4)),  # a weekday is always the next one
+    ],
+)
+def test_planned_dates_without_a_year(text, today, expected):
+    assert parse_date(text, today, prefer="future") == expected
+
+
 def test_uc4_date_depends_on_today():
     assert parse_date("10 Dec", date(2026, 12, 16), "past") == date(2026, 12, 10)
 
