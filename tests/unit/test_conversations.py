@@ -210,6 +210,21 @@ def test_coverage_question_mid_conversation_keeps_progress(chat):
     assert "HLT-3.2" in r.text and "What would you like to claim for?" in r.text
 
 
+@pytest.mark.parametrize(
+    "message,example",
+    [
+        ("I need cashless for my surgery at Sunrise Multispeciality on 14 December", "HLT-2026-0158"),
+        ("my bag was lost on my trip", "TRV-2026-0158"),
+        ("my car was stolen yesterday", "MOT-2026-0158"),
+    ],
+)
+def test_policy_number_example_comes_from_the_claim_line(chat, message, example):
+    send, _ = chat()
+    r = send(message)
+    assert r.state["expected_slot"] == "policy_number"
+    assert f"It looks like {example}." in r.text
+
+
 def test_human_handoff_summarises_the_case(chat):
     send, _ = chat()
     send("My car MOT-2026-0311 was stolen yesterday")

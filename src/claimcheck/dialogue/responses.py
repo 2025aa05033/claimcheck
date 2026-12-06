@@ -62,7 +62,18 @@ class _Renderer:
         return [self.engine.doc_short(i.doc_id) for i in items]
 
     def ask(self, slot: str) -> str:
-        return self.engine.slot_spec(slot).ask
+        question = self.engine.slot_spec(slot).ask
+        return self._line_example(question) if slot == "policy_number" else question
+
+    def _line_example(self, question: str) -> str:
+        """Once the claim's line is known, the example policy number comes from that line:
+        a health claim is shown HLT-2026-0158, not the default MOT-2026-0158."""
+        example = str(self.engine.rules.meta.get("policy_number_example", ""))
+        line = self.state.line
+        if not example or line not in self.engine.rules.lines:
+            return question
+        _, _, rest = example.partition("-")
+        return question.replace(example, f"{self.engine.rules.lines[line].prefix}-{rest}")
 
     def quote(self, clause_id: str | None, query: str) -> str:
         clause = self.domain.retriever.get(clause_id) if clause_id else None
