@@ -1,0 +1,36 @@
+# N4 · The LLM backend times out or returns broken JSON -> falls back to the rules backend,
+# says it is in reduced mode, and the conversation continues.
+- id: N4
+  name: LLM timeout falls back to rules and the conversation continues
+  negative: true
+  backend: fake_timeout
+  today: 2026-12-06
+  turns:
+    - user: "My car MOT-2026-0311 was stolen yesterday"
+      expect:
+        fallback_used: true
+        degraded: true
+        reply_contains: ["reduced mode", "Have you filed a police FIR yet?"]
+        slots: {claim_type: motor.theft}
+    - user: "No, I haven't been to the police yet"   # long enough to go to the LLM, not the fast path
+      expect:
+        fallback_used: true
+        action: checklist_ready
+  final:
+    claim_type: motor.theft
+    first_item: file_fir_first
+
+- id: N4b
+  name: Broken JSON (after one retry) falls back to rules and the conversation continues
+  negative: true
+  backend: fake_invalid_json
+  today: 2026-12-16
+  turns:
+    - user: "Airline lost my bag on 10 Dec. TRV-2026-0077"
+      expect:
+        fallback_used: true
+        action: checklist_ready
+        reply_contains: ["reduced mode"]
+  final:
+    claim_type: travel.baggage
+    checklist: [pir_report, boarding_pass, flight_tickets, passport_copy]

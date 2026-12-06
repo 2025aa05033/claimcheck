@@ -1,0 +1,30 @@
+# N3 · Incident date in the future, or before the policy start -> validation message with the reason
+- id: N3
+  name: A future incident date is rejected with a reason, then corrected
+  negative: true
+  today: 2026-12-06
+  turns:
+    - user: "My car MOT-2026-0311 was stolen on 25 Dec"
+      expect:
+        invalid: [incident_date]
+        reply_contains: ["25 Dec 2026 is in the future", "When did it happen?"]
+        checklist_present: false
+    - user: "sorry, I meant 5 Dec"
+      expect:
+        slots: {incident_date: 2026-12-05}
+        expected_slot: police_report_filed
+  final:
+    claim_type: motor.theft
+    slots: {incident_date: 2026-12-05}
+
+- id: N3b
+  name: An incident before the policy started is refused, citing the policy period clause
+  negative: true
+  today: 2026-12-06
+  turns:
+    - user: "My scooter MOT-2026-0702 was stolen on 15 Aug 2026"
+      expect:
+        step: BLOCKED
+        reply_contains: ["only started on 1 Sep 2026", "MOT-1.2", "human advisor"]
+  final:
+    no_checklist: true

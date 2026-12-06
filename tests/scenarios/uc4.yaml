@@ -1,0 +1,35 @@
+# S4 · UC4 Travel baggage loss, documents collected over several turns, and a "why" question
+# Success criteria: missing = required - provided at every turn; references like "the e-ticket"
+# resolved from context; policy and claim never asked for again; the "why" question answered
+# with the correct retrieved clause.
+id: S4
+name: UC4 baggage loss with document tracking and a why question
+use_case: UC4
+today: 2026-12-16
+turns:
+  - user: "Airline lost my bag on the way back from Bangkok on 10 Dec. TRV-2026-0077."
+    expect:
+      action: checklist_ready
+      slots: {claim_type: travel.baggage, incident_date: 2026-12-10, baggage_issue: lost}
+      reply_contains: ["10 Dec 2026 is within your trip (1 Dec 2026 to 15 Dec 2026)", "Which of these do you already have?"]
+  - user: "I have the PIR and boarding pass."
+    expect:
+      action: docs_update
+      provided: [pir_report, boarding_pass]
+      reply_contains: ["Noted: PIR and boarding pass", "Still missing: e-ticket and passport copy"]
+  - user: "Found the e-ticket too. What's still pending?"
+    expect:
+      provided: [pir_report, boarding_pass, flight_tickets]
+      reply_contains: ["Only the passport copy is still missing"]
+  - user: "Why do they even need my passport?"
+    expect:
+      action: answer_why
+      reply_contains: ["TRV-6.1", "proof of identity and travel dates of the insured person"]
+final:
+  step: TRACKING_DOCS
+  claim_type: travel.baggage
+  checklist: [pir_report, boarding_pass, flight_tickets, passport_copy]
+  optional: [high_value_item_receipts]
+  missing: [passport_copy]
+  deadlines: {submit: 2027-01-09}
+  never_asks_again: [policy_number, claim_type]

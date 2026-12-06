@@ -1,0 +1,74 @@
+# S5 · UC5 Reimbursement at a non-network hospital
+# Success criteria: conditional documents appear only above the threshold (both sides tested);
+# deadline computed correctly; the switch needs explicit confirmation; "1.45 lakh" and
+# "₹1,45,000" both parsed.
+- id: S5
+  name: UC5 non-network hospital, switch confirmed, bill over ₹1,00,000
+  use_case: UC5
+  today: 2026-12-06
+  turns:
+    - user: "Can I get cashless at City Care Clinic? Policy HLT-2026-0042."
+      expect:
+        step: CONFIRMING
+        action: propose_switch
+        reply_contains: ["City Care Clinic isn't in our network", "Shall I switch to that?"]
+        checklist_present: false
+    - user: "Yes. I was discharged on 2nd December, bill is ₹1,45,000."
+      expect:
+        intent: confirm
+        action: checklist_ready
+        slots: {claim_type: health.reimbursement, discharge_date: 2026-12-02, claim_amount: 145000}
+        reply_contains:
+          - "switched this to a reimbursement hospitalisation claim"
+          - "Because the claim is over ₹1,00,000, you'll also need: KYC documents and cancelled cheque"
+          - "Submit documents by 1 Jan 2027"
+  final:
+    claim_type: health.reimbursement
+    checklist: [claim_form, discharge_summary, final_hospital_bill, payment_receipts, investigation_reports,
+                prescriptions, photo_id, kyc_documents, cancelled_cheque]
+    deadlines: {submit: 2027-01-01}
+    corrections:
+      - {slot: claim_type, old: health.cashless, new: health.reimbursement}
+
+- id: S5b
+  name: UC5 variant, bill below the threshold (no KYC)
+  use_case: UC5
+  today: 2026-12-06
+  turns:
+    - user: "Can I get cashless at City Care Clinic? Policy HLT-2026-0042."
+    - user: "yes please. Discharged on 2 Dec, the bill was Rs 95,000"
+      expect:
+        slots: {claim_amount: 95000}
+        reply_not_contains: ["KYC"]
+  final:
+    claim_type: health.reimbursement
+    checklist: [claim_form, discharge_summary, final_hospital_bill, payment_receipts, investigation_reports,
+                prescriptions, photo_id]
+
+- id: S5c
+  name: UC5 variant, amount written as "1.45 lakh"
+  use_case: UC5
+  today: 2026-12-06
+  turns:
+    - user: "Can I get cashless at City Care Clinic? Policy HLT-2026-0042."
+    - user: "ok switch. discharged 2 dec, bill 1.45 lakh"
+      expect:
+        slots: {claim_amount: 145000}
+        reply_contains: ["KYC documents"]
+  final:
+    deadlines: {submit: 2027-01-01}
+
+- id: S5d
+  name: UC5 variant, the user declines the switch
+  use_case: UC5
+  today: 2026-12-06
+  turns:
+    - user: "Can I get cashless at City Care Clinic? Policy HLT-2026-0042."
+    - user: "no"
+      expect:
+        step: BLOCKED
+        reply_contains: ["I won't switch", "human advisor"]
+  final:
+    claim_type: health.cashless
+    declined: ["switch_claim_type:health.reimbursement"]
+    no_checklist: true

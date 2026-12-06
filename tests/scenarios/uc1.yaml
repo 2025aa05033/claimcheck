@@ -1,0 +1,27 @@
+# S1 · UC1 Cashless hospitalisation (happy path)
+# Success criteria (design doc): the checklist exactly matches the health.cashless rules; every
+# detail in turn 1 is extracted without re-asking; checklist within <= 3 bot turns.
+id: S1
+name: UC1 cashless hospitalisation at a network hospital
+use_case: UC1
+today: 2026-12-06
+turns:
+  - user: "My father is getting knee surgery at Sunrise Multispeciality next week. Policy HLT-2026-0042."
+    expect:
+      step: COLLECTING
+      expected_slot: admission_date
+      slots: {policy_number: HLT-2026-0042, claim_type: health.cashless, hospital_name: Sunrise Multispeciality Hospital}
+      reply_contains: ["network hospital, so cashless treatment is available", "planned admission date"]
+      checklist_present: false
+  - user: "14th December."
+    expect:
+      action: checklist_ready
+      step: TRACKING_DOCS
+      slots: {admission_date: 2026-12-14}
+      reply_contains: ["Submit pre-authorisation by 12 Dec 2026", "Which of these do you already have?"]
+final:
+  claim_type: health.cashless
+  checklist: [pre_auth_form, health_id_card, treatment_estimate, photo_id]
+  deadlines: {pre_auth: 2026-12-12}
+  max_turns_to_checklist: 3
+  never_asks_again: [policy_number, hospital_name]

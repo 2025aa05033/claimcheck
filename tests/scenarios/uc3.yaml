@@ -1,0 +1,29 @@
+# S3 · UC3 Invalid input and an uncovered claim
+# Success criteria: a malformed number gets a format hint (no crash, no guess); no checklist for
+# an uncovered claim; the refusal quotes and cites the correct clause and offers an alternative.
+id: S3
+name: UC3 malformed policy number, then theft on a third-party-only policy
+use_case: UC3
+today: 2026-12-06
+turns:
+  - user: "My bike was stolen. Policy MOT-2026-158."
+    expect:
+      invalid: [policy_number]
+      reply_contains: ["couldn't find that policy", "4 digits at the end"]
+      reply_not_contains: ["MOT-2026-0158 (Drive"]   # no guessing which policy was meant
+      checklist_present: false
+  - user: "MOT-2026-0158."
+    expect:
+      step: BLOCKED
+      action: blocked
+      slots: {policy_number: MOT-2026-0158}
+      reply_contains:
+        - "third-party-only motor cover, which doesn't cover theft"
+        - "MOT-2.1"
+        - "does not include loss of or damage to the insured vehicle"
+        - "third-party liability claim"
+        - "human advisor"
+final:
+  claim_type: motor.theft
+  step: BLOCKED
+  no_checklist: true

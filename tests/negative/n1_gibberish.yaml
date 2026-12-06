@@ -1,0 +1,30 @@
+# N1 · Gibberish or empty message -> polite re-prompt; state unchanged
+- id: N1
+  name: Gibberish and empty messages get a polite re-prompt and change nothing
+  negative: true
+  today: 2026-12-06
+  turns:
+    - user: "asdfgh qwerty"
+      expect:
+        # Either reply is a polite re-prompt: "Sorry, I can only help..." (rules) or the greeting
+        # (an LLM may call gibberish a greeting). Both ask for the policy number; nothing is stored.
+        reply_contains: ["policy number"]
+        step: GREETING
+        checklist_present: false
+    - user: "My car MOT-2026-0311 was stolen yesterday"
+      expect:
+        expected_slot: police_report_filed
+    - user: ""
+      expect:
+        action: out_of_scope
+        expected_slot: police_report_filed      # the open question is still open
+        reply_contains: ["can only help you start an insurance claim", "Have you filed a police FIR yet?"]
+        slots: {policy_number: MOT-2026-0311, claim_type: motor.theft, incident_date: 2026-12-05}
+    - user: "?!?! ..."
+      expect:
+        action: out_of_scope
+        slots: {claim_type: motor.theft}
+  final:
+    step: COLLECTING
+    no_checklist: true
+    slots: {claim_type: motor.theft, incident_date: 2026-12-05}

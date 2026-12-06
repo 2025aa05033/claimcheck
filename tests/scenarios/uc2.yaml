@@ -1,0 +1,34 @@
+# S2 · UC2 Motor claim with a mid-conversation correction (accident -> theft)
+# Success criteria: final claim type is motor.theft; no leftover accident documents; the bot
+# states what changed; the policy number is never asked for again.
+id: S2
+name: UC2 accident corrected to theft
+use_case: UC2
+today: 2026-12-06
+turns:
+  - user: "I want to claim for my car, MOT-2026-0311. It got hit yesterday."
+    expect:
+      step: COLLECTING
+      slots: {policy_number: MOT-2026-0311, claim_type: motor.own_damage, incident_date: 2026-12-05}
+      reply_contains: ["Sorry to hear that", "anyone else", "drivable"]
+  - user: "Actually wait, it wasn't an accident. It was stolen from the parking lot last night."
+    expect:
+      intent: correct_info
+      slots: {claim_type: motor.theft, incident_date: 2026-12-05}
+      expected_slot: police_report_filed
+      reply_contains: ["I've changed this to a theft claim", "covers theft", "Have you filed a police FIR yet?"]
+  - user: "Not yet."
+    expect:
+      action: checklist_ready
+      slots: {police_report_filed: false}
+      reply_contains: ["First step: File a police FIR", "File the police FIR by 7 Dec 2026"]
+      reply_not_contains: ["repair estimate", "Photos of the damage"]
+final:
+  claim_type: motor.theft
+  first_item: file_fir_first
+  checklist: [file_fir_first, claim_form, rc_copy, driving_licence, fir_copy, both_original_keys]
+  final_stage: [non_traceable_certificate]
+  deadlines: {fir: 2026-12-07, submit: 2027-01-04}
+  corrections:
+    - {slot: claim_type, old: motor.own_damage, new: motor.theft}
+  never_asks_again: [policy_number]
