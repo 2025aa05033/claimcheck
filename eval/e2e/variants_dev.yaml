@@ -1,0 +1,193 @@
+# End-to-end DEV variants (15). The first end-to-end evaluation ran on these (results kept as
+# eval/results/e2e_dev_v1_*.json); their failures then drove general fixes, so later scores on
+# this set are optimistic. Reported numbers use the held-out eval/e2e/variants_test.yaml.
+# Same format as tests/scenarios; mostly final-state checks (task success).
+
+# --- UC1 cashless ---------------------------------------------------------------------------
+- id: V1a
+  name: UC1 reworded, different network hospital
+  use_case: UC1
+  today: 2026-12-06
+  turns:
+    - user: "Hi, my mother needs a gallbladder operation at Metro Care Hospital, policy HLT-2026-0042"
+    - user: "the admission is on 15 December"
+  final:
+    claim_type: health.cashless
+    checklist: [pre_auth_form, health_id_card, treatment_estimate, photo_id]
+    deadlines: {pre_auth: 2026-12-13}
+
+- id: V1b
+  name: UC1 with typos
+  use_case: UC1
+  today: 2026-12-06
+  turns:
+    - user: "need cashles for knee surgry at sunrise hospital, polcy hlt-2026-0042"
+    - user: "16th dec"
+  final:
+    claim_type: health.cashless
+    deadlines: {pre_auth: 2026-12-14}
+
+- id: V1c
+  name: UC1 with the details spread over four turns
+  use_case: UC1
+  today: 2026-12-06
+  turns:
+    - user: "I need to make a health claim"
+    - user: "HLT-2026-0731"
+    - user: "cashless at Green Valley Hospital please"
+    - user: "admission on 20 Dec"
+  final:
+    claim_type: health.cashless
+    deadlines: {pre_auth: 2026-12-18}
+    max_turns_to_checklist: 4
+
+# --- UC2 corrections ------------------------------------------------------------------------
+- id: V2a
+  name: UC2 corrected after answering the accident questions, FIR already filed
+  use_case: UC2
+  today: 2026-12-06
+  turns:
+    - user: "My car MOT-2026-0311 was damaged yesterday"
+    - user: "no other vehicle, and it's drivable"
+    - user: "hang on, I got that wrong, the car was actually stolen, not damaged"
+    - user: "yes, FIR filed this morning"
+  final:
+    claim_type: motor.theft
+    checklist: [claim_form, rc_copy, driving_licence, fir_copy, both_original_keys]
+    corrections:
+      - {slot: claim_type, old: motor.own_damage, new: motor.theft}
+
+- id: V2b
+  name: UC2 variant, the user corrects the date
+  use_case: UC2
+  today: 2026-12-06
+  turns:
+    - user: "MOT-2026-0311, my car was stolen on 4 Dec"
+    - user: "sorry, it was the 5th, not the 4th"
+    - user: "not yet"
+  final:
+    claim_type: motor.theft
+    slots: {incident_date: 2026-12-05}
+    deadlines: {fir: 2026-12-07}
+
+- id: V2c
+  name: UC2 variant with typos
+  use_case: UC2
+  today: 2026-12-06
+  turns:
+    - user: "my car got stolen yestrday, MOT 2026 0311"
+    - user: "nope"
+  final:
+    claim_type: motor.theft
+    first_item: file_fir_first
+
+# --- UC3 invalid / uncovered ----------------------------------------------------------------
+- id: V3a
+  name: UC3 variant, policy number with too many digits
+  use_case: UC3
+  today: 2026-12-06
+  turns:
+    - user: "Policy MOT-2026-01580, my bike was stolen"
+    - user: "sorry MOT-2026-0158"
+  final:
+    step: BLOCKED
+    claim_type: motor.theft
+    no_checklist: true
+
+- id: V3b
+  name: UC3 variant, refused and then asks for a person
+  use_case: UC3
+  today: 2026-12-06
+  turns:
+    - user: "my motorbike got stolen, MOT-2026-0158"
+    - user: "ok then, can I talk to a person?"
+  final:
+    step: HANDOFF
+    no_checklist: true
+
+- id: V3c
+  name: UC3 variant, claim type before the policy number
+  use_case: UC3
+  today: 2026-12-06
+  turns:
+    - user: "I need to claim for theft of my bike"
+    - user: "MOT-2026-0158"
+  final:
+    step: BLOCKED
+    no_checklist: true
+
+# --- UC4 documents --------------------------------------------------------------------------
+- id: V4a
+  name: UC4 variant, all documents in one message
+  use_case: UC4
+  today: 2026-12-16
+  turns:
+    - user: "TRV-2026-0077: my suitcase was lost by the airline on 12 Dec"
+    - user: "I've got the PIR, boarding pass, e-ticket and passport copy"
+  final:
+    step: DONE
+    missing: []
+
+- id: V4b
+  name: UC4 variant, policy number given second
+  use_case: UC4
+  today: 2026-12-16
+  turns:
+    - user: "lost luggage on my way back from Thailand, 10 Dec"
+    - user: "TRV-2026-0077"
+    - user: "got the PIR"
+    - user: "what's still missing?"
+  final:
+    claim_type: travel.baggage
+    missing: [boarding_pass, flight_tickets, passport_copy]
+
+- id: V4c
+  name: UC4 variant, delayed rather than lost
+  use_case: UC4
+  today: 2026-12-16
+  turns:
+    - user: "TRV-2026-0077, my bag was delayed by a day on 10 Dec"
+  final:
+    claim_type: travel.baggage
+    checklist: [pir_report, boarding_pass, flight_tickets, passport_copy, emergency_purchase_receipts]
+
+# --- UC5 reimbursement ----------------------------------------------------------------------
+- id: V5a
+  name: UC5 variant, details after the switch, over ₹1 lakh
+  use_case: UC5
+  today: 2026-12-06
+  turns:
+    - user: "Is City Care Clinic cashless? my policy is HLT-2026-0042"
+    - user: "ok yes switch"
+    - user: "discharged on 1 Dec"
+    - user: "the bill was 1.6 lakh"
+  final:
+    claim_type: health.reimbursement
+    checklist: [claim_form, discharge_summary, final_hospital_bill, payment_receipts, investigation_reports,
+                prescriptions, photo_id, kyc_documents, cancelled_cheque]
+    deadlines: {submit: 2026-12-31}
+
+- id: V5b
+  name: UC5 variant, another non-network hospital, under ₹1 lakh
+  use_case: UC5
+  today: 2026-12-06
+  turns:
+    - user: "can I go cashless at Old Town Nursing Home? HLT-2026-0731"
+    - user: "yes"
+    - user: "discharged 3rd December, bill ₹40,000"
+  final:
+    claim_type: health.reimbursement
+    checklist: [claim_form, discharge_summary, final_hospital_bill, payment_receipts, investigation_reports,
+                prescriptions, photo_id]
+    deadlines: {submit: 2027-01-02}
+
+- id: V5c
+  name: UC5 variant, the user says no and stays blocked
+  use_case: UC5
+  today: 2026-12-06
+  turns:
+    - user: "cashless at City Care please, HLT-2026-0731"
+    - user: "no, don't switch"
+  final:
+    claim_type: health.cashless
+    no_checklist: true

@@ -1,0 +1,154 @@
+# End-to-end held-out TEST variants (12): written after all fixes, scored once, never used for
+# tuning. Together with the 8 conversations in tests/scenarios they give the reported
+# end-to-end task success. Mostly final-state checks: right claim type, checklist, deadlines.
+
+# --- UC1 ------------------------------------------------------------------------------------
+- id: VT1a
+  name: UC1 everything in one message
+  use_case: UC1
+  today: 2026-12-06
+  turns:
+    - user: "We have a planned surgery for my husband at Lotus Heart Institute, admission on 22 December. HLT-2026-0731"
+  final:
+    claim_type: health.cashless
+    checklist: [pre_auth_form, health_id_card, treatment_estimate, photo_id]
+    deadlines: {pre_auth: 2026-12-20}
+    max_turns_to_checklist: 1
+
+- id: VT1b
+  name: UC1 policy first, then hospital, then date
+  use_case: UC1
+  today: 2026-12-06
+  turns:
+    - user: "policy HLT-2026-0388"
+    - user: "I want to go cashless for an operation at Harmony Hospital"
+    - user: "the 19th of December"
+  final:
+    claim_type: health.cashless
+    deadlines: {pre_auth: 2026-12-17}
+
+# --- UC2 ------------------------------------------------------------------------------------
+- id: VT2a
+  name: UC2 accident with another car, not drivable
+  use_case: UC2
+  today: 2026-12-06
+  turns:
+    - user: "My car was hit in the parking lot this morning. MOT-2026-0311"
+    - user: "yes another car, and no I can't drive it"
+  final:
+    claim_type: motor.own_damage
+    checklist: [claim_form, rc_copy, driving_licence, repair_estimate, accident_photos, fir_copy, towing_receipt]
+
+- id: VT2b
+  name: UC2 reversed, theft corrected to damage after the checklist
+  use_case: UC2
+  today: 2026-12-06
+  turns:
+    - user: "MOT-2026-0477, my car was stolen yesterday"
+    - user: "yes, filed it"
+    - user: "sorry, I made a mistake, it wasn't stolen, a tree fell on it"
+    - user: "no one else involved, it still runs"
+  final:
+    claim_type: motor.own_damage
+    checklist: [claim_form, rc_copy, driving_licence, repair_estimate, accident_photos]
+    corrections:
+      - {slot: claim_type, old: motor.theft, new: motor.own_damage}
+
+# --- UC3 ------------------------------------------------------------------------------------
+- id: VT3a
+  name: UC3 own damage on a third-party-only policy
+  use_case: UC3
+  today: 2026-12-06
+  turns:
+    - user: "MOT-2026-0158, my bike got damaged in an accident yesterday"
+  final:
+    step: BLOCKED
+    no_checklist: true
+
+- id: VT3b
+  name: UC3 baggage on a medical-only travel policy
+  use_case: UC3
+  today: 2026-12-06
+  turns:
+    - user: "TRV-2026-0123 my bag was lost on 1 Dec"
+  final:
+    step: BLOCKED
+    no_checklist: true
+
+- id: VT3c
+  name: UC3 short policy number, then a valid one and a cashless claim
+  use_case: UC3
+  today: 2026-12-06
+  turns:
+    - user: "policy number is HLT-26-42, I need a cashless claim"
+    - user: "HLT-2026-0042"
+    - user: "Sunrise Multispeciality, admission on 14 Dec"
+  final:
+    claim_type: health.cashless
+    deadlines: {pre_auth: 2026-12-12}
+
+# --- UC4 ------------------------------------------------------------------------------------
+- id: VT4a
+  name: UC4 documents reported over two turns
+  use_case: UC4
+  today: 2026-12-16
+  turns:
+    - user: "lost my luggage on 9 Dec flying home, policy TRV-2026-0077"
+    - user: "I have the boarding pass and the e-ticket"
+    - user: "and the PIR too"
+  final:
+    claim_type: travel.baggage
+    missing: [passport_copy]
+
+- id: VT4b
+  name: UC4 a why question straight after the checklist
+  use_case: UC4
+  today: 2026-12-16
+  turns:
+    - user: "TRV-2026-0077 bag lost 11 Dec"
+    - user: "why do I need the boarding pass?"
+      expect: {action: answer_why, reply_contains: ["TRV-6.2"]}
+  final:
+    claim_type: travel.baggage
+    missing: [pir_report, boarding_pass, flight_tickets, passport_copy]
+
+# --- UC5 ------------------------------------------------------------------------------------
+- id: VT5a
+  name: UC5 discharge date in the first message, bill over ₹1 lakh
+  use_case: UC5
+  today: 2026-12-06
+  turns:
+    - user: "my dad was admitted at City Care Clinic and discharged on 4 Dec, can it be cashless? HLT-2026-0042"
+    - user: "yes please"
+    - user: "the bill is 2 lakh"
+  final:
+    claim_type: health.reimbursement
+    checklist: [claim_form, discharge_summary, final_hospital_bill, payment_receipts, investigation_reports,
+                prescriptions, photo_id, kyc_documents, cancelled_cheque]
+    deadlines: {submit: 2027-01-03}
+
+- id: VT5b
+  name: UC5 different wording, bill under ₹1 lakh
+  use_case: UC5
+  today: 2026-12-06
+  turns:
+    - user: "cashless at Old Town Nursing Home? HLT-2026-0388"
+    - user: "fine, switch it"
+    - user: "discharged yesterday, bill 75000"
+  final:
+    claim_type: health.reimbursement
+    checklist: [claim_form, discharge_summary, final_hospital_bill, payment_receipts, investigation_reports,
+                prescriptions, photo_id]
+    deadlines: {submit: 2027-01-04}
+
+- id: VT5c
+  name: UC5 the user keeps cashless
+  use_case: UC5
+  today: 2026-12-06
+  turns:
+    - user: "Can City Care do cashless for me? HLT-2026-0388"
+    - user: "nah, keep cashless"
+  final:
+    claim_type: health.cashless
+    no_checklist: true
+    declined: ["switch_claim_type:health.reimbursement"]
