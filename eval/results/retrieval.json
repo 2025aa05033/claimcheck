@@ -1,0 +1,307 @@
+{
+ "evaluation": "retrieval",
+ "n_questions": 26,
+ "runs": 3,
+ "environment": {
+  "timestamp": "2026-12-08T16:30:38",
+  "python": "3.12.3",
+  "platform": "Linux-6.8.0-149-generic-x86_64-with-glibc2.39",
+  "cpu": "x86_64",
+  "packages": {
+   "claimcheck": "0.1.0",
+   "torch": "2.8.0+cu128",
+   "transformers": "5.27.0",
+   "sentence-transformers": "6.3.0",
+   "rank-bm25": "0.2.2",
+   "rapidfuzz": "3.14.7",
+   "dateparser": "1.5.1",
+   "pydantic": "2.14.4"
+  },
+  "gpu": "NVIDIA RTX PRO 4500 Blackwell",
+  "cuda": "12.8",
+  "retriever": {
+   "mode": "hybrid",
+   "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+   "degraded": false
+  }
+ },
+ "results": {
+  "hybrid": {
+   "mode": "hybrid",
+   "line_filter": true,
+   "recall@1": 0.7307692307692307,
+   "recall@3": 1.0,
+   "mrr": 0.8589743589743589,
+   "latency_ms_p50": {
+    "mean": 5.522623852205773,
+    "std": 0.05779484948890076
+   },
+   "misses@3": []
+  },
+  "bm25": {
+   "mode": "bm25",
+   "line_filter": true,
+   "recall@1": 0.5769230769230769,
+   "recall@3": 0.8076923076923077,
+   "mrr": 0.727930402930403,
+   "latency_ms_p50": {
+    "mean": 0.08018555430074532,
+    "std": 0.003946840235529485
+   },
+   "misses@3": [
+    {
+     "q": "what if the claim amount is more than one lakh?",
+     "relevant": [
+      "HLT-5.3"
+     ],
+     "top3": [
+      "HLT-2.1",
+      "HLT-4.3",
+      "HLT-4.2"
+     ]
+    },
+    {
+     "q": "what do I need to submit after my car was in an accident?",
+     "relevant": [
+      "MOT-5.1"
+     ],
+     "top3": [
+      "MOT-1.2",
+      "MOT-1.1",
+      "MOT-4.1"
+     ]
+    },
+    {
+     "q": "I got diabetes complications two weeks after buying the policy",
+     "relevant": [
+      "HLT-3.1"
+     ],
+     "top3": [
+      "HLT-3.3",
+      "HLT-3.2",
+      "HLT-2.3"
+     ]
+    },
+    {
+     "q": "what documents for cancelling my holiday because of illness?",
+     "relevant": [
+      "TRV-6.5"
+     ],
+     "top3": [
+      "TRV-2.3",
+      "TRV-4.1",
+      "TRV-3.1"
+     ]
+    },
+    {
+     "q": "I hit a pedestrian, what do I need for the claim?",
+     "relevant": [
+      "MOT-5.2"
+     ],
+     "top3": [
+      "MOT-5.1",
+      "MOT-5.3",
+      "MOT-4.1"
+     ]
+    }
+   ]
+  },
+  "embedding": {
+   "mode": "embedding",
+   "line_filter": true,
+   "recall@1": 0.6538461538461539,
+   "recall@3": 0.9615384615384616,
+   "mrr": 0.8173076923076923,
+   "latency_ms_p50": {
+    "mean": 5.279492703266442,
+    "std": 0.00725346678288741
+   },
+   "misses@3": [
+    {
+     "q": "can I get my hospital bill paid directly by the insurer?",
+     "relevant": [
+      "HLT-1.2",
+      "HLT-4.1"
+     ],
+     "top3": [
+      "HLT-4.2",
+      "HLT-2.1",
+      "HLT-3.1"
+     ]
+    }
+   ]
+  },
+  "hybrid_all_lines": {
+   "mode": "hybrid",
+   "line_filter": false,
+   "recall@1": 0.6153846153846154,
+   "recall@3": 0.8846153846153846,
+   "mrr": 0.7596153846153846,
+   "latency_ms_p50": {
+    "mean": 5.312381351056199,
+    "std": 0.05688339801029407
+   },
+   "misses@3": [
+    {
+     "q": "what if the claim amount is more than one lakh?",
+     "relevant": [
+      "HLT-5.3"
+     ],
+     "top3": [
+      "TRV-4.1",
+      "TRV-6.3",
+      "MOT-5.2"
+     ]
+    },
+    {
+     "q": "what do I need to submit after my car was in an accident?",
+     "relevant": [
+      "MOT-5.1"
+     ],
+     "top3": [
+      "MOT-1.1",
+      "MOT-5.4",
+      "MOT-4.1"
+     ]
+    },
+    {
+     "q": "what documents for cancelling my holiday because of illness?",
+     "relevant": [
+      "TRV-6.5"
+     ],
+     "top3": [
+      "TRV-2.3",
+      "HLT-5.2",
+      "HLT-5.1"
+     ]
+    }
+   ]
+  },
+  "bm25_all_lines": {
+   "mode": "bm25",
+   "line_filter": false,
+   "recall@1": 0.5,
+   "recall@3": 0.7307692307692307,
+   "mrr": 0.6272893772893773,
+   "latency_ms_p50": {
+    "mean": 0.08397382528831561,
+    "std": 0.001861711289310492
+   },
+   "misses@3": [
+    {
+     "q": "is a root canal covered?",
+     "relevant": [
+      "HLT-3.2"
+     ],
+     "top3": [
+      "MOT-2.2",
+      "TRV-1.1",
+      "MOT-2.1"
+     ]
+    },
+    {
+     "q": "what if the claim amount is more than one lakh?",
+     "relevant": [
+      "HLT-5.3"
+     ],
+     "top3": [
+      "HLT-2.1",
+      "TRV-4.1",
+      "TRV-6.3"
+     ]
+    },
+    {
+     "q": "what do I need to submit after my car was in an accident?",
+     "relevant": [
+      "MOT-5.1"
+     ],
+     "top3": [
+      "HLT-3.2",
+      "MOT-1.2",
+      "HLT-4.2"
+     ]
+    },
+    {
+     "q": "I got diabetes complications two weeks after buying the policy",
+     "relevant": [
+      "HLT-3.1"
+     ],
+     "top3": [
+      "MOT-1.2",
+      "HLT-3.3",
+      "MOT-1.1"
+     ]
+    },
+    {
+     "q": "does the policy cover a sprain from bungee jumping?",
+     "relevant": [
+      "TRV-3.1"
+     ],
+     "top3": [
+      "HLT-3.3",
+      "MOT-1.2",
+      "MOT-2.3"
+     ]
+    },
+    {
+     "q": "what documents for cancelling my holiday because of illness?",
+     "relevant": [
+      "TRV-6.5"
+     ],
+     "top3": [
+      "HLT-5.3",
+      "TRV-2.3",
+      "MOT-5.4"
+     ]
+    },
+    {
+     "q": "I hit a pedestrian, what do I need for the claim?",
+     "relevant": [
+      "MOT-5.2"
+     ],
+     "top3": [
+      "MOT-5.1",
+      "TRV-6.3",
+      "MOT-5.3"
+     ]
+    }
+   ]
+  },
+  "embedding_all_lines": {
+   "mode": "embedding",
+   "line_filter": false,
+   "recall@1": 0.6538461538461539,
+   "recall@3": 0.9230769230769231,
+   "mrr": 0.7993589743589744,
+   "latency_ms_p50": {
+    "mean": 5.16599048084269,
+    "std": 0.0918714814931589
+   },
+   "misses@3": [
+    {
+     "q": "can I get my hospital bill paid directly by the insurer?",
+     "relevant": [
+      "HLT-1.2",
+      "HLT-4.1"
+     ],
+     "top3": [
+      "HLT-4.2",
+      "HLT-2.1",
+      "HLT-3.1"
+     ]
+    },
+    {
+     "q": "my bag came 15 hours late, can I claim for a toothbrush and clothes?",
+     "relevant": [
+      "TRV-2.2"
+     ],
+     "top3": [
+      "MOT-5.4",
+      "TRV-4.1",
+      "MOT-4.1"
+     ]
+    }
+   ]
+  }
+ }
+}
