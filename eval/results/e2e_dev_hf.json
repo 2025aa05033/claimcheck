@@ -1,0 +1,368 @@
+{
+ "evaluation": "e2e",
+ "set": "dev",
+ "backend": "hf",
+ "runs": 1,
+ "environment": {
+  "timestamp": "2026-12-07T01:10:22",
+  "python": "3.10.22",
+  "platform": "Linux-7.2.15-1-omarchy-x86_64-with-glibc2.44",
+  "cpu": "x86_64",
+  "packages": {
+   "claimcheck": "0.1.0",
+   "torch": "2.14.1",
+   "transformers": "5.20.2",
+   "sentence-transformers": "6.3.0",
+   "rank-bm25": "0.2.2",
+   "rapidfuzz": "3.14.5",
+   "dateparser": "1.5.1",
+   "pydantic": "2.14.4"
+  },
+  "gpu": "NVIDIA GeForce RTX 3060",
+  "cuda": "13.0",
+  "nlu": {
+   "backend": "hf",
+   "model": "Qwen/Qwen2.5-3B-Instruct",
+   "revision": "main",
+   "device": "cuda",
+   "dtype": "bfloat16",
+   "decoding": "greedy",
+   "max_new_tokens": 256,
+   "timeout_s": 8.0,
+   "short_answer_fast_path": true,
+   "startup_error": null
+  },
+  "retriever": {
+   "mode": "hybrid",
+   "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+   "degraded": false
+  }
+ },
+ "summary": {
+  "task_success": {
+   "mean": 1.0,
+   "std": 0.0
+  },
+  "task_success_scenarios": {
+   "mean": 1.0,
+   "std": 0.0
+  },
+  "task_success_variants": {
+   "mean": 1.0,
+   "std": 0.0
+  },
+  "turns_to_checklist_median": {
+   "mean": 2.0,
+   "std": 0.0
+  },
+  "latency_p50_ms": {
+   "mean": 1810.65,
+   "std": 0.0
+  },
+  "latency_p95_ms": {
+   "mean": 2425.5950000000003,
+   "std": 0.0
+  },
+  "fallback_rate": {
+   "mean": 0.0,
+   "std": 0.0
+  }
+ },
+ "per_run": [
+  {
+   "metrics": {
+    "n": 23,
+    "task_success": 1.0,
+    "task_success_scenarios": 1.0,
+    "task_success_variants": 1.0,
+    "turns_to_checklist_median": 2.0,
+    "turns_to_checklist_mean": 2.235294117647059,
+    "turn_latency_ms": {
+     "p50": 1810.65,
+     "p95": 2425.5950000000003,
+     "mean": 1513.2775862068963,
+     "turns": 58
+    },
+    "fallback_rate": 0.0
+   },
+   "rows": [
+    {
+     "id": "S1",
+     "name": "UC1 cashless hospitalisation at a network hospital",
+     "use_case": "UC1",
+     "variant": false,
+     "turns": 2,
+     "task_success": true,
+     "all_checks_passed": true,
+     "turns_to_checklist": 2,
+     "error": null,
+     "failed_final_checks": []
+    },
+    {
+     "id": "S2",
+     "name": "UC2 accident corrected to theft",
+     "use_case": "UC2",
+     "variant": false,
+     "turns": 3,
+     "task_success": true,
+     "all_checks_passed": false,
+     "turns_to_checklist": 3,
+     "error": null,
+     "failed_final_checks": []
+    },
+    {
+     "id": "S3",
+     "name": "UC3 malformed policy number, then theft on a third-party-only policy",
+     "use_case": "UC3",
+     "variant": false,
+     "turns": 2,
+     "task_success": true,
+     "all_checks_passed": true,
+     "turns_to_checklist": null,
+     "error": null,
+     "failed_final_checks": []
+    },
+    {
+     "id": "S4",
+     "name": "UC4 baggage loss with document tracking and a why question",
+     "use_case": "UC4",
+     "variant": false,
+     "turns": 4,
+     "task_success": true,
+     "all_checks_passed": true,
+     "turns_to_checklist": 1,
+     "error": null,
+     "failed_final_checks": []
+    },
+    {
+     "id": "S5",
+     "name": "UC5 non-network hospital, switch confirmed, bill over ₹1,00,000",
+     "use_case": "UC5",
+     "variant": false,
+     "turns": 2,
+     "task_success": true,
+     "all_checks_passed": true,
+     "turns_to_checklist": 2,
+     "error": null,
+     "failed_final_checks": []
+    },
+    {
+     "id": "S5b",
+     "name": "UC5 variant, bill below the threshold (no KYC)",
+     "use_case": "UC5",
+     "variant": false,
+     "turns": 2,
+     "task_success": true,
+     "all_checks_passed": true,
+     "turns_to_checklist": 2,
+     "error": null,
+     "failed_final_checks": []
+    },
+    {
+     "id": "S5c",
+     "name": "UC5 variant, amount written as \"1.45 lakh\"",
+     "use_case": "UC5",
+     "variant": false,
+     "turns": 2,
+     "task_success": true,
+     "all_checks_passed": true,
+     "turns_to_checklist": 2,
+     "error": null,
+     "failed_final_checks": []
+    },
+    {
+     "id": "S5d",
+     "name": "UC5 variant, the user declines the switch",
+     "use_case": "UC5",
+     "variant": false,
+     "turns": 2,
+     "task_success": true,
+     "all_checks_passed": true,
+     "turns_to_checklist": null,
+     "error": null,
+     "failed_final_checks": []
+    },
+    {
+     "id": "V1a",
+     "name": "UC1 reworded, different network hospital",
+     "use_case": "UC1",
+     "variant": true,
+     "turns": 2,
+     "task_success": true,
+     "all_checks_passed": true,
+     "turns_to_checklist": 2,
+     "error": null,
+     "failed_final_checks": []
+    },
+    {
+     "id": "V1b",
+     "name": "UC1 with typos",
+     "use_case": "UC1",
+     "variant": true,
+     "turns": 2,
+     "task_success": true,
+     "all_checks_passed": true,
+     "turns_to_checklist": 2,
+     "error": null,
+     "failed_final_checks": []
+    },
+    {
+     "id": "V1c",
+     "name": "UC1 with the details spread over four turns",
+     "use_case": "UC1",
+     "variant": true,
+     "turns": 4,
+     "task_success": true,
+     "all_checks_passed": true,
+     "turns_to_checklist": 4,
+     "error": null,
+     "failed_final_checks": []
+    },
+    {
+     "id": "V2a",
+     "name": "UC2 corrected after answering the accident questions, FIR already filed",
+     "use_case": "UC2",
+     "variant": true,
+     "turns": 4,
+     "task_success": true,
+     "all_checks_passed": true,
+     "turns_to_checklist": 2,
+     "error": null,
+     "failed_final_checks": []
+    },
+    {
+     "id": "V2b",
+     "name": "UC2 variant, the user corrects the date",
+     "use_case": "UC2",
+     "variant": true,
+     "turns": 3,
+     "task_success": true,
+     "all_checks_passed": true,
+     "turns_to_checklist": 3,
+     "error": null,
+     "failed_final_checks": []
+    },
+    {
+     "id": "V2c",
+     "name": "UC2 variant with typos",
+     "use_case": "UC2",
+     "variant": true,
+     "turns": 2,
+     "task_success": true,
+     "all_checks_passed": true,
+     "turns_to_checklist": 2,
+     "error": null,
+     "failed_final_checks": []
+    },
+    {
+     "id": "V3a",
+     "name": "UC3 variant, policy number with too many digits",
+     "use_case": "UC3",
+     "variant": true,
+     "turns": 2,
+     "task_success": true,
+     "all_checks_passed": true,
+     "turns_to_checklist": null,
+     "error": null,
+     "failed_final_checks": []
+    },
+    {
+     "id": "V3b",
+     "name": "UC3 variant, refused and then asks for a person",
+     "use_case": "UC3",
+     "variant": true,
+     "turns": 2,
+     "task_success": true,
+     "all_checks_passed": true,
+     "turns_to_checklist": null,
+     "error": null,
+     "failed_final_checks": []
+    },
+    {
+     "id": "V3c",
+     "name": "UC3 variant, claim type before the policy number",
+     "use_case": "UC3",
+     "variant": true,
+     "turns": 2,
+     "task_success": true,
+     "all_checks_passed": true,
+     "turns_to_checklist": null,
+     "error": null,
+     "failed_final_checks": []
+    },
+    {
+     "id": "V4a",
+     "name": "UC4 variant, all documents in one message",
+     "use_case": "UC4",
+     "variant": true,
+     "turns": 2,
+     "task_success": true,
+     "all_checks_passed": true,
+     "turns_to_checklist": 1,
+     "error": null,
+     "failed_final_checks": []
+    },
+    {
+     "id": "V4b",
+     "name": "UC4 variant, policy number given second",
+     "use_case": "UC4",
+     "variant": true,
+     "turns": 4,
+     "task_success": true,
+     "all_checks_passed": true,
+     "turns_to_checklist": 2,
+     "error": null,
+     "failed_final_checks": []
+    },
+    {
+     "id": "V4c",
+     "name": "UC4 variant, delayed rather than lost",
+     "use_case": "UC4",
+     "variant": true,
+     "turns": 1,
+     "task_success": true,
+     "all_checks_passed": true,
+     "turns_to_checklist": 1,
+     "error": null,
+     "failed_final_checks": []
+    },
+    {
+     "id": "V5a",
+     "name": "UC5 variant, details after the switch, over ₹1 lakh",
+     "use_case": "UC5",
+     "variant": true,
+     "turns": 4,
+     "task_success": true,
+     "all_checks_passed": true,
+     "turns_to_checklist": 4,
+     "error": null,
+     "failed_final_checks": []
+    },
+    {
+     "id": "V5b",
+     "name": "UC5 variant, another non-network hospital, under ₹1 lakh",
+     "use_case": "UC5",
+     "variant": true,
+     "turns": 3,
+     "task_success": true,
+     "all_checks_passed": true,
+     "turns_to_checklist": 3,
+     "error": null,
+     "failed_final_checks": []
+    },
+    {
+     "id": "V5c",
+     "name": "UC5 variant, the user says no and stays blocked",
+     "use_case": "UC5",
+     "variant": true,
+     "turns": 2,
+     "task_success": true,
+     "all_checks_passed": true,
+     "turns_to_checklist": null,
+     "error": null,
+     "failed_final_checks": []
+    }
+   ]
+  }
+ ]
+}

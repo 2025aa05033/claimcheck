@@ -1,0 +1,868 @@
+{
+ "evaluation": "e2e",
+ "set": "test",
+ "backend": "hf",
+ "runs": 3,
+ "environment": {
+  "timestamp": "2026-12-08T16:33:49",
+  "python": "3.12.3",
+  "platform": "Linux-6.8.0-149-generic-x86_64-with-glibc2.39",
+  "cpu": "x86_64",
+  "packages": {
+   "claimcheck": "0.1.0",
+   "torch": "2.8.0+cu128",
+   "transformers": "5.27.0",
+   "sentence-transformers": "6.3.0",
+   "rank-bm25": "0.2.2",
+   "rapidfuzz": "3.14.7",
+   "dateparser": "1.5.1",
+   "pydantic": "2.14.4"
+  },
+  "gpu": "NVIDIA RTX PRO 4500 Blackwell",
+  "cuda": "12.8",
+  "nlu": {
+   "backend": "hf",
+   "model": "Qwen/Qwen2.5-3B-Instruct",
+   "revision": "main",
+   "device": "cuda",
+   "dtype": "bfloat16",
+   "decoding": "greedy",
+   "max_new_tokens": 256,
+   "timeout_s": 8.0,
+   "short_answer_fast_path": true,
+   "startup_error": null
+  },
+  "retriever": {
+   "mode": "hybrid",
+   "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+   "degraded": false
+  }
+ },
+ "summary": {
+  "task_success": {
+   "mean": 0.9,
+   "std": 0.0
+  },
+  "task_success_scenarios": {
+   "mean": 1.0,
+   "std": 0.0
+  },
+  "task_success_variants": {
+   "mean": 0.8333333333333334,
+   "std": 0.0
+  },
+  "turns_to_checklist_median": {
+   "mean": 2.0,
+   "std": 0.0
+  },
+  "latency_p50_ms": {
+   "mean": 1499.0666666666666,
+   "std": 32.65591659851072
+  },
+  "latency_p95_ms": {
+   "mean": 2067.8566666666666,
+   "std": 29.48838226978361
+  },
+  "fallback_rate": {
+   "mean": 0.0,
+   "std": 0.0
+  }
+ },
+ "per_run": [
+  {
+   "metrics": {
+    "n": 20,
+    "task_success": 0.9,
+    "task_success_scenarios": 1.0,
+    "task_success_variants": 0.8333333333333334,
+    "turns_to_checklist_median": 2.0,
+    "turns_to_checklist_mean": 2.066666666666667,
+    "turn_latency_ms": {
+     "p50": 1509.8,
+     "p95": 2071.12,
+     "mean": 1312.6,
+     "turns": 47
+    },
+    "fallback_rate": 0.0
+   },
+   "rows": [
+    {
+     "id": "S1",
+     "name": "UC1 cashless hospitalisation at a network hospital",
+     "use_case": "UC1",
+     "variant": false,
+     "turns": 2,
+     "task_success": true,
+     "all_checks_passed": true,
+     "turns_to_checklist": 2,
+     "error": null,
+     "failed_final_checks": []
+    },
+    {
+     "id": "S2",
+     "name": "UC2 accident corrected to theft",
+     "use_case": "UC2",
+     "variant": false,
+     "turns": 3,
+     "task_success": true,
+     "all_checks_passed": true,
+     "turns_to_checklist": 3,
+     "error": null,
+     "failed_final_checks": []
+    },
+    {
+     "id": "S3",
+     "name": "UC3 malformed policy number, then theft on a third-party-only policy",
+     "use_case": "UC3",
+     "variant": false,
+     "turns": 2,
+     "task_success": true,
+     "all_checks_passed": true,
+     "turns_to_checklist": null,
+     "error": null,
+     "failed_final_checks": []
+    },
+    {
+     "id": "S4",
+     "name": "UC4 baggage loss with document tracking and a why question",
+     "use_case": "UC4",
+     "variant": false,
+     "turns": 4,
+     "task_success": true,
+     "all_checks_passed": true,
+     "turns_to_checklist": 1,
+     "error": null,
+     "failed_final_checks": []
+    },
+    {
+     "id": "S5",
+     "name": "UC5 non-network hospital, switch confirmed, bill over ₹1,00,000",
+     "use_case": "UC5",
+     "variant": false,
+     "turns": 2,
+     "task_success": true,
+     "all_checks_passed": true,
+     "turns_to_checklist": 2,
+     "error": null,
+     "failed_final_checks": []
+    },
+    {
+     "id": "S5b",
+     "name": "UC5 variant, bill below the threshold (no KYC)",
+     "use_case": "UC5",
+     "variant": false,
+     "turns": 2,
+     "task_success": true,
+     "all_checks_passed": true,
+     "turns_to_checklist": 2,
+     "error": null,
+     "failed_final_checks": []
+    },
+    {
+     "id": "S5c",
+     "name": "UC5 variant, amount written as \"1.45 lakh\"",
+     "use_case": "UC5",
+     "variant": false,
+     "turns": 2,
+     "task_success": true,
+     "all_checks_passed": true,
+     "turns_to_checklist": 2,
+     "error": null,
+     "failed_final_checks": []
+    },
+    {
+     "id": "S5d",
+     "name": "UC5 variant, the user declines the switch",
+     "use_case": "UC5",
+     "variant": false,
+     "turns": 2,
+     "task_success": true,
+     "all_checks_passed": true,
+     "turns_to_checklist": null,
+     "error": null,
+     "failed_final_checks": []
+    },
+    {
+     "id": "VT1a",
+     "name": "UC1 everything in one message",
+     "use_case": "UC1",
+     "variant": true,
+     "turns": 1,
+     "task_success": true,
+     "all_checks_passed": true,
+     "turns_to_checklist": 1,
+     "error": null,
+     "failed_final_checks": []
+    },
+    {
+     "id": "VT1b",
+     "name": "UC1 policy first, then hospital, then date",
+     "use_case": "UC1",
+     "variant": true,
+     "turns": 3,
+     "task_success": true,
+     "all_checks_passed": true,
+     "turns_to_checklist": 3,
+     "error": null,
+     "failed_final_checks": []
+    },
+    {
+     "id": "VT2a",
+     "name": "UC2 accident with another car, not drivable",
+     "use_case": "UC2",
+     "variant": true,
+     "turns": 2,
+     "task_success": true,
+     "all_checks_passed": true,
+     "turns_to_checklist": 2,
+     "error": null,
+     "failed_final_checks": []
+    },
+    {
+     "id": "VT2b",
+     "name": "UC2 reversed, theft corrected to damage after the checklist",
+     "use_case": "UC2",
+     "variant": true,
+     "turns": 4,
+     "task_success": false,
+     "all_checks_passed": false,
+     "turns_to_checklist": 2,
+     "error": null,
+     "failed_final_checks": [
+      "claim type: expected 'motor.own_damage', got 'motor.theft'",
+      "checklist (exact set): expected ['accident_photos', 'claim_form', 'driving_licence', 'rc_copy', 'repair_estimate'], got ['both_original_keys', 'claim_form', 'driving_licence', 'fir_copy', 'rc_copy']",
+      "corrections logged: expected [{'slot': 'claim_type', 'old': 'motor.theft', 'new': 'motor.own_damage'}], got []"
+     ]
+    },
+    {
+     "id": "VT3a",
+     "name": "UC3 own damage on a third-party-only policy",
+     "use_case": "UC3",
+     "variant": true,
+     "turns": 1,
+     "task_success": true,
+     "all_checks_passed": true,
+     "turns_to_checklist": null,
+     "error": null,
+     "failed_final_checks": []
+    },
+    {
+     "id": "VT3b",
+     "name": "UC3 baggage on a medical-only travel policy",
+     "use_case": "UC3",
+     "variant": true,
+     "turns": 1,
+     "task_success": true,
+     "all_checks_passed": true,
+     "turns_to_checklist": null,
+     "error": null,
+     "failed_final_checks": []
+    },
+    {
+     "id": "VT3c",
+     "name": "UC3 short policy number, then a valid one and a cashless claim",
+     "use_case": "UC3",
+     "variant": true,
+     "turns": 3,
+     "task_success": true,
+     "all_checks_passed": true,
+     "turns_to_checklist": 3,
+     "error": null,
+     "failed_final_checks": []
+    },
+    {
+     "id": "VT4a",
+     "name": "UC4 documents reported over two turns",
+     "use_case": "UC4",
+     "variant": true,
+     "turns": 3,
+     "task_success": false,
+     "all_checks_passed": false,
+     "turns_to_checklist": 1,
+     "error": null,
+     "failed_final_checks": [
+      "still missing: expected ['passport_copy'], got ['passport_copy', 'pir_report']"
+     ]
+    },
+    {
+     "id": "VT4b",
+     "name": "UC4 a why question straight after the checklist",
+     "use_case": "UC4",
+     "variant": true,
+     "turns": 2,
+     "task_success": true,
+     "all_checks_passed": true,
+     "turns_to_checklist": 1,
+     "error": null,
+     "failed_final_checks": []
+    },
+    {
+     "id": "VT5a",
+     "name": "UC5 discharge date in the first message, bill over ₹1 lakh",
+     "use_case": "UC5",
+     "variant": true,
+     "turns": 3,
+     "task_success": true,
+     "all_checks_passed": true,
+     "turns_to_checklist": 3,
+     "error": null,
+     "failed_final_checks": []
+    },
+    {
+     "id": "VT5b",
+     "name": "UC5 different wording, bill under ₹1 lakh",
+     "use_case": "UC5",
+     "variant": true,
+     "turns": 3,
+     "task_success": true,
+     "all_checks_passed": true,
+     "turns_to_checklist": 3,
+     "error": null,
+     "failed_final_checks": []
+    },
+    {
+     "id": "VT5c",
+     "name": "UC5 the user keeps cashless",
+     "use_case": "UC5",
+     "variant": true,
+     "turns": 2,
+     "task_success": true,
+     "all_checks_passed": true,
+     "turns_to_checklist": null,
+     "error": null,
+     "failed_final_checks": []
+    }
+   ]
+  },
+  {
+   "metrics": {
+    "n": 20,
+    "task_success": 0.9,
+    "task_success_scenarios": 1.0,
+    "task_success_variants": 0.8333333333333334,
+    "turns_to_checklist_median": 2.0,
+    "turns_to_checklist_mean": 2.066666666666667,
+    "turn_latency_ms": {
+     "p50": 1454.8,
+     "p95": 2030.22,
+     "mean": 1263.0127659574468,
+     "turns": 47
+    },
+    "fallback_rate": 0.0
+   },
+   "rows": [
+    {
+     "id": "S1",
+     "name": "UC1 cashless hospitalisation at a network hospital",
+     "use_case": "UC1",
+     "variant": false,
+     "turns": 2,
+     "task_success": true,
+     "all_checks_passed": true,
+     "turns_to_checklist": 2,
+     "error": null,
+     "failed_final_checks": []
+    },
+    {
+     "id": "S2",
+     "name": "UC2 accident corrected to theft",
+     "use_case": "UC2",
+     "variant": false,
+     "turns": 3,
+     "task_success": true,
+     "all_checks_passed": true,
+     "turns_to_checklist": 3,
+     "error": null,
+     "failed_final_checks": []
+    },
+    {
+     "id": "S3",
+     "name": "UC3 malformed policy number, then theft on a third-party-only policy",
+     "use_case": "UC3",
+     "variant": false,
+     "turns": 2,
+     "task_success": true,
+     "all_checks_passed": true,
+     "turns_to_checklist": null,
+     "error": null,
+     "failed_final_checks": []
+    },
+    {
+     "id": "S4",
+     "name": "UC4 baggage loss with document tracking and a why question",
+     "use_case": "UC4",
+     "variant": false,
+     "turns": 4,
+     "task_success": true,
+     "all_checks_passed": true,
+     "turns_to_checklist": 1,
+     "error": null,
+     "failed_final_checks": []
+    },
+    {
+     "id": "S5",
+     "name": "UC5 non-network hospital, switch confirmed, bill over ₹1,00,000",
+     "use_case": "UC5",
+     "variant": false,
+     "turns": 2,
+     "task_success": true,
+     "all_checks_passed": true,
+     "turns_to_checklist": 2,
+     "error": null,
+     "failed_final_checks": []
+    },
+    {
+     "id": "S5b",
+     "name": "UC5 variant, bill below the threshold (no KYC)",
+     "use_case": "UC5",
+     "variant": false,
+     "turns": 2,
+     "task_success": true,
+     "all_checks_passed": true,
+     "turns_to_checklist": 2,
+     "error": null,
+     "failed_final_checks": []
+    },
+    {
+     "id": "S5c",
+     "name": "UC5 variant, amount written as \"1.45 lakh\"",
+     "use_case": "UC5",
+     "variant": false,
+     "turns": 2,
+     "task_success": true,
+     "all_checks_passed": true,
+     "turns_to_checklist": 2,
+     "error": null,
+     "failed_final_checks": []
+    },
+    {
+     "id": "S5d",
+     "name": "UC5 variant, the user declines the switch",
+     "use_case": "UC5",
+     "variant": false,
+     "turns": 2,
+     "task_success": true,
+     "all_checks_passed": true,
+     "turns_to_checklist": null,
+     "error": null,
+     "failed_final_checks": []
+    },
+    {
+     "id": "VT1a",
+     "name": "UC1 everything in one message",
+     "use_case": "UC1",
+     "variant": true,
+     "turns": 1,
+     "task_success": true,
+     "all_checks_passed": true,
+     "turns_to_checklist": 1,
+     "error": null,
+     "failed_final_checks": []
+    },
+    {
+     "id": "VT1b",
+     "name": "UC1 policy first, then hospital, then date",
+     "use_case": "UC1",
+     "variant": true,
+     "turns": 3,
+     "task_success": true,
+     "all_checks_passed": true,
+     "turns_to_checklist": 3,
+     "error": null,
+     "failed_final_checks": []
+    },
+    {
+     "id": "VT2a",
+     "name": "UC2 accident with another car, not drivable",
+     "use_case": "UC2",
+     "variant": true,
+     "turns": 2,
+     "task_success": true,
+     "all_checks_passed": true,
+     "turns_to_checklist": 2,
+     "error": null,
+     "failed_final_checks": []
+    },
+    {
+     "id": "VT2b",
+     "name": "UC2 reversed, theft corrected to damage after the checklist",
+     "use_case": "UC2",
+     "variant": true,
+     "turns": 4,
+     "task_success": false,
+     "all_checks_passed": false,
+     "turns_to_checklist": 2,
+     "error": null,
+     "failed_final_checks": [
+      "claim type: expected 'motor.own_damage', got 'motor.theft'",
+      "checklist (exact set): expected ['accident_photos', 'claim_form', 'driving_licence', 'rc_copy', 'repair_estimate'], got ['both_original_keys', 'claim_form', 'driving_licence', 'fir_copy', 'rc_copy']",
+      "corrections logged: expected [{'slot': 'claim_type', 'old': 'motor.theft', 'new': 'motor.own_damage'}], got []"
+     ]
+    },
+    {
+     "id": "VT3a",
+     "name": "UC3 own damage on a third-party-only policy",
+     "use_case": "UC3",
+     "variant": true,
+     "turns": 1,
+     "task_success": true,
+     "all_checks_passed": true,
+     "turns_to_checklist": null,
+     "error": null,
+     "failed_final_checks": []
+    },
+    {
+     "id": "VT3b",
+     "name": "UC3 baggage on a medical-only travel policy",
+     "use_case": "UC3",
+     "variant": true,
+     "turns": 1,
+     "task_success": true,
+     "all_checks_passed": true,
+     "turns_to_checklist": null,
+     "error": null,
+     "failed_final_checks": []
+    },
+    {
+     "id": "VT3c",
+     "name": "UC3 short policy number, then a valid one and a cashless claim",
+     "use_case": "UC3",
+     "variant": true,
+     "turns": 3,
+     "task_success": true,
+     "all_checks_passed": true,
+     "turns_to_checklist": 3,
+     "error": null,
+     "failed_final_checks": []
+    },
+    {
+     "id": "VT4a",
+     "name": "UC4 documents reported over two turns",
+     "use_case": "UC4",
+     "variant": true,
+     "turns": 3,
+     "task_success": false,
+     "all_checks_passed": false,
+     "turns_to_checklist": 1,
+     "error": null,
+     "failed_final_checks": [
+      "still missing: expected ['passport_copy'], got ['passport_copy', 'pir_report']"
+     ]
+    },
+    {
+     "id": "VT4b",
+     "name": "UC4 a why question straight after the checklist",
+     "use_case": "UC4",
+     "variant": true,
+     "turns": 2,
+     "task_success": true,
+     "all_checks_passed": true,
+     "turns_to_checklist": 1,
+     "error": null,
+     "failed_final_checks": []
+    },
+    {
+     "id": "VT5a",
+     "name": "UC5 discharge date in the first message, bill over ₹1 lakh",
+     "use_case": "UC5",
+     "variant": true,
+     "turns": 3,
+     "task_success": true,
+     "all_checks_passed": true,
+     "turns_to_checklist": 3,
+     "error": null,
+     "failed_final_checks": []
+    },
+    {
+     "id": "VT5b",
+     "name": "UC5 different wording, bill under ₹1 lakh",
+     "use_case": "UC5",
+     "variant": true,
+     "turns": 3,
+     "task_success": true,
+     "all_checks_passed": true,
+     "turns_to_checklist": 3,
+     "error": null,
+     "failed_final_checks": []
+    },
+    {
+     "id": "VT5c",
+     "name": "UC5 the user keeps cashless",
+     "use_case": "UC5",
+     "variant": true,
+     "turns": 2,
+     "task_success": true,
+     "all_checks_passed": true,
+     "turns_to_checklist": null,
+     "error": null,
+     "failed_final_checks": []
+    }
+   ]
+  },
+  {
+   "metrics": {
+    "n": 20,
+    "task_success": 0.9,
+    "task_success_scenarios": 1.0,
+    "task_success_variants": 0.8333333333333334,
+    "turns_to_checklist_median": 2.0,
+    "turns_to_checklist_mean": 2.066666666666667,
+    "turn_latency_ms": {
+     "p50": 1532.6,
+     "p95": 2102.23,
+     "mean": 1304.6425531914892,
+     "turns": 47
+    },
+    "fallback_rate": 0.0
+   },
+   "rows": [
+    {
+     "id": "S1",
+     "name": "UC1 cashless hospitalisation at a network hospital",
+     "use_case": "UC1",
+     "variant": false,
+     "turns": 2,
+     "task_success": true,
+     "all_checks_passed": true,
+     "turns_to_checklist": 2,
+     "error": null,
+     "failed_final_checks": []
+    },
+    {
+     "id": "S2",
+     "name": "UC2 accident corrected to theft",
+     "use_case": "UC2",
+     "variant": false,
+     "turns": 3,
+     "task_success": true,
+     "all_checks_passed": true,
+     "turns_to_checklist": 3,
+     "error": null,
+     "failed_final_checks": []
+    },
+    {
+     "id": "S3",
+     "name": "UC3 malformed policy number, then theft on a third-party-only policy",
+     "use_case": "UC3",
+     "variant": false,
+     "turns": 2,
+     "task_success": true,
+     "all_checks_passed": true,
+     "turns_to_checklist": null,
+     "error": null,
+     "failed_final_checks": []
+    },
+    {
+     "id": "S4",
+     "name": "UC4 baggage loss with document tracking and a why question",
+     "use_case": "UC4",
+     "variant": false,
+     "turns": 4,
+     "task_success": true,
+     "all_checks_passed": true,
+     "turns_to_checklist": 1,
+     "error": null,
+     "failed_final_checks": []
+    },
+    {
+     "id": "S5",
+     "name": "UC5 non-network hospital, switch confirmed, bill over ₹1,00,000",
+     "use_case": "UC5",
+     "variant": false,
+     "turns": 2,
+     "task_success": true,
+     "all_checks_passed": true,
+     "turns_to_checklist": 2,
+     "error": null,
+     "failed_final_checks": []
+    },
+    {
+     "id": "S5b",
+     "name": "UC5 variant, bill below the threshold (no KYC)",
+     "use_case": "UC5",
+     "variant": false,
+     "turns": 2,
+     "task_success": true,
+     "all_checks_passed": true,
+     "turns_to_checklist": 2,
+     "error": null,
+     "failed_final_checks": []
+    },
+    {
+     "id": "S5c",
+     "name": "UC5 variant, amount written as \"1.45 lakh\"",
+     "use_case": "UC5",
+     "variant": false,
+     "turns": 2,
+     "task_success": true,
+     "all_checks_passed": true,
+     "turns_to_checklist": 2,
+     "error": null,
+     "failed_final_checks": []
+    },
+    {
+     "id": "S5d",
+     "name": "UC5 variant, the user declines the switch",
+     "use_case": "UC5",
+     "variant": false,
+     "turns": 2,
+     "task_success": true,
+     "all_checks_passed": true,
+     "turns_to_checklist": null,
+     "error": null,
+     "failed_final_checks": []
+    },
+    {
+     "id": "VT1a",
+     "name": "UC1 everything in one message",
+     "use_case": "UC1",
+     "variant": true,
+     "turns": 1,
+     "task_success": true,
+     "all_checks_passed": true,
+     "turns_to_checklist": 1,
+     "error": null,
+     "failed_final_checks": []
+    },
+    {
+     "id": "VT1b",
+     "name": "UC1 policy first, then hospital, then date",
+     "use_case": "UC1",
+     "variant": true,
+     "turns": 3,
+     "task_success": true,
+     "all_checks_passed": true,
+     "turns_to_checklist": 3,
+     "error": null,
+     "failed_final_checks": []
+    },
+    {
+     "id": "VT2a",
+     "name": "UC2 accident with another car, not drivable",
+     "use_case": "UC2",
+     "variant": true,
+     "turns": 2,
+     "task_success": true,
+     "all_checks_passed": true,
+     "turns_to_checklist": 2,
+     "error": null,
+     "failed_final_checks": []
+    },
+    {
+     "id": "VT2b",
+     "name": "UC2 reversed, theft corrected to damage after the checklist",
+     "use_case": "UC2",
+     "variant": true,
+     "turns": 4,
+     "task_success": false,
+     "all_checks_passed": false,
+     "turns_to_checklist": 2,
+     "error": null,
+     "failed_final_checks": [
+      "claim type: expected 'motor.own_damage', got 'motor.theft'",
+      "checklist (exact set): expected ['accident_photos', 'claim_form', 'driving_licence', 'rc_copy', 'repair_estimate'], got ['both_original_keys', 'claim_form', 'driving_licence', 'fir_copy', 'rc_copy']",
+      "corrections logged: expected [{'slot': 'claim_type', 'old': 'motor.theft', 'new': 'motor.own_damage'}], got []"
+     ]
+    },
+    {
+     "id": "VT3a",
+     "name": "UC3 own damage on a third-party-only policy",
+     "use_case": "UC3",
+     "variant": true,
+     "turns": 1,
+     "task_success": true,
+     "all_checks_passed": true,
+     "turns_to_checklist": null,
+     "error": null,
+     "failed_final_checks": []
+    },
+    {
+     "id": "VT3b",
+     "name": "UC3 baggage on a medical-only travel policy",
+     "use_case": "UC3",
+     "variant": true,
+     "turns": 1,
+     "task_success": true,
+     "all_checks_passed": true,
+     "turns_to_checklist": null,
+     "error": null,
+     "failed_final_checks": []
+    },
+    {
+     "id": "VT3c",
+     "name": "UC3 short policy number, then a valid one and a cashless claim",
+     "use_case": "UC3",
+     "variant": true,
+     "turns": 3,
+     "task_success": true,
+     "all_checks_passed": true,
+     "turns_to_checklist": 3,
+     "error": null,
+     "failed_final_checks": []
+    },
+    {
+     "id": "VT4a",
+     "name": "UC4 documents reported over two turns",
+     "use_case": "UC4",
+     "variant": true,
+     "turns": 3,
+     "task_success": false,
+     "all_checks_passed": false,
+     "turns_to_checklist": 1,
+     "error": null,
+     "failed_final_checks": [
+      "still missing: expected ['passport_copy'], got ['passport_copy', 'pir_report']"
+     ]
+    },
+    {
+     "id": "VT4b",
+     "name": "UC4 a why question straight after the checklist",
+     "use_case": "UC4",
+     "variant": true,
+     "turns": 2,
+     "task_success": true,
+     "all_checks_passed": true,
+     "turns_to_checklist": 1,
+     "error": null,
+     "failed_final_checks": []
+    },
+    {
+     "id": "VT5a",
+     "name": "UC5 discharge date in the first message, bill over ₹1 lakh",
+     "use_case": "UC5",
+     "variant": true,
+     "turns": 3,
+     "task_success": true,
+     "all_checks_passed": true,
+     "turns_to_checklist": 3,
+     "error": null,
+     "failed_final_checks": []
+    },
+    {
+     "id": "VT5b",
+     "name": "UC5 different wording, bill under ₹1 lakh",
+     "use_case": "UC5",
+     "variant": true,
+     "turns": 3,
+     "task_success": true,
+     "all_checks_passed": true,
+     "turns_to_checklist": 3,
+     "error": null,
+     "failed_final_checks": []
+    },
+    {
+     "id": "VT5c",
+     "name": "UC5 the user keeps cashless",
+     "use_case": "UC5",
+     "variant": true,
+     "turns": 2,
+     "task_success": true,
+     "all_checks_passed": true,
+     "turns_to_checklist": null,
+     "error": null,
+     "failed_final_checks": []
+    }
+   ]
+  }
+ ]
+}
